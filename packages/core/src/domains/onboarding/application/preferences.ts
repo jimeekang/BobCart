@@ -1,5 +1,5 @@
-import type { OnboardingPreferences } from '@babcart/shared';
-import { onboardingPreferencesSchema } from '@babcart/shared';
+import type { OnboardingPreferences } from '@bobcart/shared';
+import { onboardingPreferencesSchema } from '@bobcart/shared';
 
 const storeLabels = {
   aldi: 'ALDI',

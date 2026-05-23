@@ -1,11 +1,12 @@
 # Frontend Harness
 
-This file governs implementation of `apps/mobile` and frontend surfaces in `apps/web`.
+This file governs implementation of `apps/mobile` first. Frontend surfaces in `apps/web` are deferred until the mobile MVP is working and validated.
 
 ## Ownership Boundary
 
 - Claude Code owns visual direction, layout, component styling, UX copy, and screen specs.
 - Codex owns implementation, state handling, data binding, validation, error handling, accessibility wiring, and tests.
+- Current delivery priority is mobile. Do not build landing pages, web account screens, or web admin UI during the mobile MVP phase unless the plan is explicitly updated.
 
 ## Required Mobile Flows
 
@@ -51,4 +52,3 @@ This file governs implementation of `apps/mobile` and frontend surfaces in `apps
 - Test location denied fallback.
 - Test shopping list price edit and pantry exclusion.
 - Test deal badge rendering for exact, low-confidence, expired, and missing-region cases.
-

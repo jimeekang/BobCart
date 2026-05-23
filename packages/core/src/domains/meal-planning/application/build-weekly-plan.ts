@@ -1,4 +1,4 @@
-import type { OnboardingPreferences, RecipeSeed } from '@babcart/shared';
+import type { OnboardingPreferences, RecipeSeed } from '@bobcart/shared';
 
 export type WeeklyPlan = {
   id: string;

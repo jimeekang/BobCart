@@ -1,6 +1,6 @@
 # Security And Privacy Harness
 
-Security is a release blocker for BabCart.
+Security is a release blocker for BobCart.
 
 ## Secret Rules
 

@@ -1,11 +1,11 @@
 # Architecture Harness
 
-BabCart uses Domain-Driven Design with vertical slices. Context boundaries are implementation contracts, not suggestions.
+BobCart uses Domain-Driven Design with vertical slices. Context boundaries are implementation contracts, not suggestions.
 
 ## Required Root Layout
 
 - `apps/mobile`: Expo React Native app.
-- `apps/web`: Next.js app for landing, admin, API routes, webhooks, and cron endpoints.
+- `apps/web`: deferred Phase 2 surface for landing, admin, and web account screens. During the mobile MVP, create only server/API routes here if mobile secrets, webhooks, or cron jobs require a server layer.
 - `packages/core`: pure TypeScript domain/application logic.
 - `packages/shared`: Zod contracts, DTOs, domain events, constants, shared-kernel.
 - `supabase`: migrations, RLS policies, seed data, DB tests.
@@ -49,4 +49,3 @@ BabCart uses Domain-Driven Design with vertical slices. Context boundaries are i
 
 - Allowed: `MoneyAud`, `DateRange`, `Postcode`, `RetailerCode`, `Result`, `DomainError`, `EntityId`.
 - Forbidden: `Recipe`, `Deal`, `Subscription`, `MealPlan`, `ShoppingList`.
-

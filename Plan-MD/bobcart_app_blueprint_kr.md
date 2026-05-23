@@ -1,4 +1,4 @@
-# BabCart 앱 개발 초안 및 사업 실행 계획
+# BobCart 앱 개발 초안 및 사업 실행 계획
 
 작성일: 2026-05-18  
 기준 시장: Australia  
@@ -7,7 +7,7 @@
 
 ## 1. 한 줄 정의
 
-BabCart는 호주 20-30대를 위한 AI 장보기 절약 앱이다. 사용자의 주간 식비 예산, 선호 마트, 식사 수, 취향을 받아 Coles, Woolworths, Aldi, Asian grocer에서 구하기 쉬운 재료 중심으로 Asian-inspired budget meal plan과 장보기 리스트를 만든다.
+BobCart는 호주 20-30대를 위한 AI 장보기 절약 앱이다. 사용자의 주간 식비 예산, 선호 마트, 식사 수, 취향을 받아 Coles, Woolworths, Aldi, Asian grocer에서 구하기 쉬운 재료 중심으로 Asian-inspired budget meal plan과 장보기 리스트를 만든다.
 
 외부 홍보 메시지는 "식비 절약"이고, 앱 안의 핵심 가치는 "AI가 맛있는 아시안 식단을 짜준다"이다.
 
@@ -15,13 +15,13 @@ BabCart는 호주 20-30대를 위한 AI 장보기 절약 앱이다. 사용자의
 
 ### 브랜드 가설
 
-- 앱 이름 후보: BabCart
+- 앱 이름 후보: BobCart
 - 태그라인: AI grocery savings for Asian-inspired meals in Australia
 - 한국어 설명: 이번 주 세일템과 예산에 맞춰 AI가 맛있는 아시안 식단과 장보기 리스트를 만들어주는 호주 장보기 절약 앱
 
 ### 시장에서 보이는 방식
 
-BabCart는 "레시피 앱"으로 먼저 보이면 약하다. AI 레시피 앱은 이미 많고, 사용자는 "또 다른 레시피 앱"으로 인식할 수 있다. 그래서 첫 메시지는 다음과 같아야 한다.
+BobCart는 "레시피 앱"으로 먼저 보이면 약하다. AI 레시피 앱은 이미 많고, 사용자는 "또 다른 레시피 앱"으로 인식할 수 있다. 그래서 첫 메시지는 다음과 같아야 한다.
 
 - Stop overpaying for groceries.
 - Turn this week's grocery specials into real dinners.
@@ -49,7 +49,7 @@ BabCart는 "레시피 앱"으로 먼저 보이면 약하다. AI 레시피 앱은
 
 호주는 모바일과 소셜 사용률이 높아 앱 기반 소비자 제품을 배포하기 좋은 환경이다. DataReportal의 Digital 2026 Australia 자료는 2025년 말 기준 호주 인터넷 사용자가 26.2 million, 인터넷 보급률이 97.1%, social media user identities가 21.0 million이라고 보고한다.
 
-식료품 가격과 슈퍼마켓 경쟁은 호주에서 매우 민감한 이슈다. ACCC는 2024-25 Supermarkets Inquiry를 통해 슈퍼마켓 가격, 경쟁, 소비자 신뢰 문제를 조사했다. BabCart는 이 사회적 관심사를 직접 겨냥한다.
+식료품 가격과 슈퍼마켓 경쟁은 호주에서 매우 민감한 이슈다. ACCC는 2024-25 Supermarkets Inquiry를 통해 슈퍼마켓 가격, 경쟁, 소비자 신뢰 문제를 조사했다. BobCart는 이 사회적 관심사를 직접 겨냥한다.
 
 참고 출처:
 
@@ -117,7 +117,7 @@ BabCart는 "레시피 앱"으로 먼저 보이면 약하다. AI 레시피 앱은
 
 ### 차별화
 
-BabCart의 차별점은 세 가지다.
+BobCart의 차별점은 세 가지다.
 
 1. Savings-first: "이번 주 식비를 얼마나 줄일 수 있는지"를 첫 화면에서 보여준다.
 2. Asian taste engine: 일반 cheap meal이 아니라 Korean/Asian-inspired 메뉴를 생성한다.
@@ -249,22 +249,22 @@ MVP에서 제외:
 
 ### 앱 형태
 
-초기 MVP는 PWA 또는 React Native/Expo 중 하나로 시작한다.
+초기 MVP는 React Native/Expo 모바일 앱으로 시작한다. 웹앱이나 PWA를 동시에 만들지 않고, iOS/Android에서 실제 사용 가능한 모바일 흐름을 먼저 검증한다.
 
 추천:
 
-- 1차 베타: PWA
-- 앱스토어 출시 전환: React Native/Expo
+- 1차 베타: React Native/Expo 모바일 앱
+- 웹앱/PWA: 모바일 MVP 검증 후 Phase 2에서 검토
 
 이유:
 
-- PWA는 빠르게 배포하고 수정하기 쉽다.
-- 실제 다운로드 수가 필요해질 때 App Store/Google Play로 확장한다.
-- 초기에는 제품 검증이 앱스토어 심사보다 중요하다.
+- BobCart의 핵심 사용 순간은 장보기 전후의 모바일 상황이다.
+- share card, push notification, location, subscription, app store beta distribution까지 고려하면 React Native/Expo가 장기적으로 더 맞다.
+- 웹을 동시에 만들면 MVP 범위가 커지므로, 초기에는 모바일 사용 흐름과 생성 품질 검증에 집중한다.
 
 ### 제안 스택
 
-- Frontend: React Native/Expo 또는 Next.js PWA
+- Frontend: React Native/Expo 모바일 앱
 - Backend: Supabase
 - AI: OpenAI API 또는 Vercel AI SDK 기반 provider abstraction
 - Auth: email magic link, Apple/Google login
@@ -358,7 +358,7 @@ price_observations:
 
 - 앱명 임시 확정
 - 타겟 세그먼트 확정
-- PWA vs React Native/Expo 결정
+- React Native/Expo 모바일 우선 진행 확정
 
 ### Week 1-2: 리서치와 제품 정의
 
@@ -555,7 +555,7 @@ price_observations:
 
 ## 13. 수익 모델
 
-핵심 원칙은 "무료는 매주 한 번 진짜 절약 효과를 체감하게 하고, 유료는 계속 쓰는 사람의 시간/돈/고민을 더 줄여주는 기능으로 나눈다"이다. BabCart는 절약 앱으로 홍보되기 때문에 가격이 높으면 브랜드 메시지가 약해진다. 초기에는 Free + Plus 1개 유료 플랜으로 시작하고, Household 플랜은 retention과 공유 사용 패턴이 확인된 뒤 추가한다.
+핵심 원칙은 "무료는 매주 한 번 진짜 절약 효과를 체감하게 하고, 유료는 계속 쓰는 사람의 시간/돈/고민을 더 줄여주는 기능으로 나눈다"이다. BobCart는 절약 앱으로 홍보되기 때문에 가격이 높으면 브랜드 메시지가 약해진다. 초기에는 Free + Plus 1개 유료 플랜으로 시작하고, Household 플랜은 retention과 공유 사용 패턴이 확인된 뒤 추가한다.
 
 ### 추천 가격 구조
 
@@ -602,7 +602,7 @@ price_observations:
 - 장보기 리스트 자동 최적화 제한
 - 저장 개수 제한
 
-무료버전의 목적은 매주 한 번 앱을 열 이유를 만드는 것이다. 핵심 행동은 "이번 주 장보기 전에 BabCart 한번 돌려보자"이다.
+무료버전의 목적은 매주 한 번 앱을 열 이유를 만드는 것이다. 핵심 행동은 "이번 주 장보기 전에 BobCart 한번 돌려보자"이다.
 
 ### 유료버전 기준
 
@@ -636,7 +636,7 @@ Plus에 포함:
 
 ### 가격 판단 근거
 
-A$4.99/월을 기본 가격으로 추천한다. BabCart는 절약 앱이기 때문에 A$9.99/월 이상으로 시작하면 초기 타겟인 유학생, 워홀러, 20대 사용자에게 부담스럽고 메시지와 충돌한다.
+A$4.99/월을 기본 가격으로 추천한다. BobCart는 절약 앱이기 때문에 A$9.99/월 이상으로 시작하면 초기 타겟인 유학생, 워홀러, 20대 사용자에게 부담스럽고 메시지와 충돌한다.
 
 경쟁 기준:
 
@@ -645,7 +645,7 @@ A$4.99/월을 기본 가격으로 추천한다. BabCart는 절약 앱이기 때�
 - eMeals: Dinner plan 연 US$59.99, All Day Plan 연 US$99.98 기준
 - Sidekick by Sorted Food: App Store 기준 월 US$4.99-A$6대에 가까운 글로벌 가격대
 
-BabCart는 호주 장보기, 아시안/한국식 budget meal, AI 생성이라는 니치 포지션이 있으므로 Mealime보다 약간 높은 체감 가치를 만들 수 있다. 다만 초기 시장 진입은 부담 없는 가격이 중요하므로 A$4.99/월, A$39.99/년으로 시작한다.
+BobCart는 호주 장보기, 아시안/한국식 budget meal, AI 생성이라는 니치 포지션이 있으므로 Mealime보다 약간 높은 체감 가치를 만들 수 있다. 다만 초기 시장 진입은 부담 없는 가격이 중요하므로 A$4.99/월, A$39.99/년으로 시작한다.
 
 ### 단위 경제성 가정
 
@@ -962,7 +962,7 @@ ACCC 기준상 광고 claim은 true, accurate, reasonable grounds가 있어야 �
 
 ### 음식 문화
 
-BabCart는 "authenticity police"가 아니라 "Australia-friendly Asian-inspired cooking"을 지향한다. 한국/아시아 음식의 개성을 유지하되, 호주 마트 재료와 예산에 맞게 변형하는 것을 장점으로 삼는다.
+BobCart는 "authenticity police"가 아니라 "Australia-friendly Asian-inspired cooking"을 지향한다. 한국/아시아 음식의 개성을 유지하되, 호주 마트 재료와 예산에 맞게 변형하는 것을 장점으로 삼는다.
 
 ## 17. 운영 계획
 
@@ -1176,7 +1176,7 @@ Upside:
 
 ## 23. 최종 판단
 
-BabCart는 호주 20-30대의 cost-of-living pain을 직접 건드리면서, Korean/Asian food라는 강한 콘텐츠 개성을 가진다. "절약 앱"으로 다운로드 이유를 만들고, "AI 레시피/식단 앱"으로 반복 사용 이유를 만든다.
+BobCart는 호주 20-30대의 cost-of-living pain을 직접 건드리면서, Korean/Asian food라는 강한 콘텐츠 개성을 가진다. "절약 앱"으로 다운로드 이유를 만들고, "AI 레시피/식단 앱"으로 반복 사용 이유를 만든다.
 
 첫 번째 사업 목표는 완벽한 자동 가격 비교가 아니다. 목표는 사용자가 "이번 주 식비를 줄이면서도 맛있는 걸 먹을 수 있겠다"고 30초 안에 느끼게 만드는 것이다.
 
@@ -1186,7 +1186,7 @@ BabCart는 호주 20-30대의 cost-of-living pain을 직접 건드리면서, Kor
 
 ### 권장 출시 순서
 
-BabCart는 처음부터 iOS/Android를 모두 목표로 하되, 개발과 검증은 단계적으로 간다.
+BobCart는 처음부터 iOS/Android를 모두 목표로 하되, 개발과 검증은 단계적으로 간다.
 
 1. Landing page + waitlist
 2. Internal prototype
@@ -1199,7 +1199,7 @@ BabCart는 처음부터 iOS/Android를 모두 목표로 하되, 개발과 검증
 
 ### 왜 React Native/Expo를 추천하는가
 
-BabCart는 카메라/OCR, push notification, share card, subscriptions, app store release가 필요해질 가능성이 높다. 그래서 장기적으로는 PWA보다 React Native가 낫다.
+BobCart는 카메라/OCR, push notification, share card, subscriptions, app store release가 필요해질 가능성이 높다. 그래서 장기적으로는 PWA보다 React Native가 낫다.
 
 권장 스택:
 
@@ -1210,7 +1210,7 @@ BabCart는 카메라/OCR, push notification, share card, subscriptions, app stor
 - Payments: App Store In-App Purchase, Google Play Billing, 또는 RevenueCat 같은 subscription abstraction
 - Analytics: PostHog, Firebase Analytics, 또는 Amplitude
 - Error tracking: Sentry
-- Landing/SEO: Next.js 또는 Webflow/Framer
+- Landing/SEO: 모바일 MVP 이후 Next.js 또는 Webflow/Framer로 별도 진행
 
 Expo를 쓰는 이유:
 
@@ -1232,8 +1232,8 @@ Expo를 쓰는 이유:
 권장 방식:
 
 ```bash
-npx create-expo-app babcart
-cd babcart
+npx create-expo-app bobcart
+cd bobcart
 npm install
 npx expo start
 ```
@@ -1241,7 +1241,7 @@ npx expo start
 초기 디렉터리 구조:
 
 ```text
-babcart/
+bobcart/
   app/
     (auth)/
     (tabs)/
@@ -1287,15 +1287,15 @@ babcart/
 ```json
 {
   "expo": {
-    "name": "BabCart",
-    "slug": "babcart",
-    "scheme": "babcart",
+    "name": "BobCart",
+    "slug": "bobcart",
+    "scheme": "bobcart",
     "ios": {
-      "bundleIdentifier": "com.babcart.app",
+      "bundleIdentifier": "com.bobcart.app",
       "supportsTablet": false
     },
     "android": {
-      "package": "com.babcart.app",
+      "package": "com.bobcart.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -1309,7 +1309,7 @@ babcart/
 
 - `bundleIdentifier`와 `package`는 브랜드가 확정된 뒤 정한다.
 - 나중에 앱 이름이 바뀌어도 identifier는 유지되는 경우가 많다.
-- `com.babcart.app`이 이미 사용 중이면 다른 값을 써야 한다.
+- `com.bobcart.app`이 이미 사용 중이면 다른 값을 써야 한다.
 
 ### 환경 분리
 
@@ -1476,7 +1476,7 @@ iOS App Store에 앱을 배포하려면 Apple Developer Program 가입이 필요
 - Individual account: 개인/sole trader로 등록하면 App Store seller name에 개인 법적 이름이 표시될 수 있다.
 - Organization account: 회사/법인 이름이 seller로 표시된다. 사업용 앱은 장기적으로 organization 계정이 더 적합하다.
 
-BabCart 권장:
+BobCart 권장:
 
 - 실제 사업으로 갈 계획이면 호주에서 Pty Ltd 설립 후 Apple Organization 계정으로 등록한다.
 - 아직 아이디어 검증 단계라면 개인 계정/TestFlight로 시작할 수 있지만, 공개 출시 전에 seller name 노출 문제를 반드시 고려한다.
@@ -1500,9 +1500,9 @@ Apple organization account 요건:
 
 필수 항목:
 
-- App name: BabCart 또는 확정된 브랜드명
-- Bundle ID: `com.babcart.app`
-- SKU: 내부 관리용, 예: `BABCART-IOS`
+- App name: BobCart 또는 확정된 브랜드명
+- Bundle ID: `com.bobcart.app`
+- SKU: 내부 관리용, 예: `BOBCART-IOS`
 - Primary language: English
 - Category: Food & Drink 또는 Lifestyle/Productivity 중 전략적으로 선택
 - Age rating
@@ -1526,7 +1526,7 @@ Apple 공식 기준:
 - 외부 테스터: 최대 10,000명
 - 외부 테스터에게 배포하려면 첫 빌드가 Beta App Review를 통과해야 한다.
 
-BabCart 베타 운영:
+BobCart 베타 운영:
 
 - 1차: 내부 테스터 5-10명
 - 2차: 외부 테스터 50명
@@ -1560,7 +1560,7 @@ BabCart 베타 운영:
 
 ### iOS 심사에서 주의할 점
 
-BabCart 관련 리스크:
+BobCart 관련 리스크:
 
 - 앱이 단순 WebView처럼 보이면 품질 문제로 거절될 수 있다.
 - AI meal plan이 건강/영양 조언처럼 보이면 설명과 disclaimer가 필요하다.
@@ -1572,7 +1572,7 @@ BabCart 관련 리스크:
 구독 관련:
 
 - 앱 안에서 premium AI 기능, recipe pack, meal plan subscription 같은 digital goods를 판매하면 Apple In-App Purchase를 사용한다.
-- 실제 식료품, 오프라인 클래스, 물리적 서비스 판매는 Apple Pay 또는 외부 결제 가능성이 있지만, BabCart MVP의 premium 기능은 digital subscription이므로 IAP 기준으로 설계한다.
+- 실제 식료품, 오프라인 클래스, 물리적 서비스 판매는 Apple Pay 또는 외부 결제 가능성이 있지만, BobCart MVP의 premium 기능은 digital subscription이므로 IAP 기준으로 설계한다.
 
 참고:
 
@@ -1589,7 +1589,7 @@ Google Play에 앱을 배포하려면 Play Console developer account가 필요�
 - Personal account
 - Organization account
 
-BabCart 권장:
+BobCart 권장:
 
 - 사업으로 운영할 계획이면 Organization account를 선택한다.
 - Google은 조직/사업 활동이면 organization account를 권장한다.
@@ -1657,7 +1657,7 @@ Google Play는 2021년 이후 새 앱에 Android App Bundle 사용을 요구한�
 
 ### Google Play Data safety
 
-BabCart는 다음 데이터 수집 가능성이 있다.
+BobCart는 다음 데이터 수집 가능성이 있다.
 
 - 이메일
 - 사용자 ID
@@ -1708,7 +1708,7 @@ Google Play Data safety section에는 앱이 어떤 데이터를 수집/공유/�
 
 ## 28. 호주 앱 사업자등록 방법
 
-이 섹션은 BabCart를 호주에서 실제 사업으로 운영하기 위한 등록 절차다. 법률/세무 자문이 아니며, 실제 등록 전 accountant 또는 business solicitor 확인을 권장한다.
+이 섹션은 BobCart를 호주에서 실제 사업으로 운영하기 위한 등록 절차다. 법률/세무 자문이 아니며, 실제 등록 전 accountant 또는 business solicitor 확인을 권장한다.
 
 ### 1단계: 비자/거주 자격 확인
 
@@ -1734,7 +1734,7 @@ Google Play Data safety section에는 앱이 어떤 데이터를 수집/공유/�
 - Company, 보통 Pty Ltd
 - Trust
 
-BabCart 권장:
+BobCart 권장:
 
 - 아이디어 검증/초기 테스트: sole trader로도 가능
 - App Store seller name, 투자, 공동창업, liability, 장기 사업을 고려하면 Pty Ltd 권장
@@ -1796,7 +1796,7 @@ ABN은 Australian Business Number다. business.gov.au 기준 ABN 신청은 공�
 
 ### 4단계: Business name 등록
 
-BabCart라는 이름으로 거래하려면 business name 등록을 검토한다. business.gov.au 기준 business name은 ASIC을 통해 전국 단위로 등록되며, 등록 전 같은 이름의 business name과 trade mark를 확인해야 한다.
+BobCart라는 이름으로 거래하려면 business name 등록을 검토한다. business.gov.au 기준 business name은 ASIC을 통해 전국 단위로 등록되며, 등록 전 같은 이름의 business name과 trade mark를 확인해야 한다.
 
 해야 할 일:
 
@@ -1851,7 +1851,7 @@ Pty Ltd로 갈 경우:
 
 business.gov.au 기준 GST turnover가 A$75,000 이상이면 GST 등록이 필요하다. GST 등록 후에는 대부분의 호주 판매에 10% GST를 고려해야 한다.
 
-BabCart 적용:
+BobCart 적용:
 
 - 초기 무료 베타: GST 이슈 작음
 - 유료 구독 시작: 매출 추적 필요
@@ -1882,7 +1882,7 @@ business.gov.au 기준 sole trader는 business bank account가 필수는 아니�
 
 ### 8단계: 보험과 리스크 관리
 
-BabCart는 앱 사업이지만 다음 보험을 검토할 수 있다.
+BobCart는 앱 사업이지만 다음 보험을 검토할 수 있다.
 
 - Public liability
 - Professional indemnity
@@ -1890,7 +1890,7 @@ BabCart는 앱 사업이지만 다음 보험을 검토할 수 있다.
 - Management liability, Pty Ltd 운영 시
 - Business insurance
 
-특히 BabCart는 AI, 개인정보, 식단/알레르기 관련 리스크가 있어 cyber liability와 professional indemnity 검토 가치가 있다.
+특히 BobCart는 AI, 개인정보, 식단/알레르기 관련 리스크가 있어 cyber liability와 professional indemnity 검토 가치가 있다.
 
 참고:
 
@@ -1898,7 +1898,7 @@ BabCart는 앱 사업이지만 다음 보험을 검토할 수 있다.
 
 ## 29. 앱스토어 출시용 필수 문서
 
-BabCart는 iOS/Android 심사와 호주 컴플라이언스를 위해 최소한 다음 문서를 준비해야 한다.
+BobCart는 iOS/Android 심사와 호주 컴플라이언스를 위해 최소한 다음 문서를 준비해야 한다.
 
 ### Privacy Policy
 
@@ -1931,7 +1931,7 @@ BabCart는 iOS/Android 심사와 호주 컴플라이언스를 위해 최소한 �
 앱 안에 짧게 표시:
 
 ```text
-Prices, savings, nutrition and meal suggestions are estimates only. Always check product labels, allergens, prices and availability before purchasing or cooking. BabCart does not provide medical, nutrition, or dietary advice.
+Prices, savings, nutrition and meal suggestions are estimates only. Always check product labels, allergens, prices and availability before purchasing or cooking. BobCart does not provide medical, nutrition, or dietary advice.
 ```
 
 ### Support Page
@@ -2147,7 +2147,7 @@ Android:
 
 ## 33. 앞으로 순차 실행 플랜
 
-이 섹션은 사업계획서 작성 이후 실제 실행 순서를 한눈에 보기 위한 운영 로드맵이다. 기준일은 2026-05-19이며, BabCart는 "절약 앱으로 유입시키고, AI 아시안/한국식 budget meal 기능으로 계속 쓰게 만드는 앱"으로 진행한다.
+이 섹션은 사업계획서 작성 이후 실제 실행 순서를 한눈에 보기 위한 운영 로드맵이다. 기준일은 2026-05-19이며, BobCart는 "절약 앱으로 유입시키고, AI 아시안/한국식 budget meal 기능으로 계속 쓰게 만드는 앱"으로 진행한다.
 
 ### 1단계: 검증 기간
 
@@ -2157,7 +2157,7 @@ Android:
 
 할 일:
 
-- 앱 이름 임시 확정: 예시 `BabCart`, `MealMate AU`, `BudgetBap`
+- 앱 이름 임시 확정: 예시 `BobCart`, `MealMate AU`, `BudgetBap`
 - 타겟 확정: 호주 20-30대 유학생, 워홀러, 젊은 직장인, 쉐어하우스 거주자, 다국적 커플
 - Google Form 또는 Typeform 설문 50명 이상
 - 1:1 인터뷰 15명

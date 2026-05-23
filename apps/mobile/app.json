@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "BabCart",
-    "slug": "babcart",
-    "scheme": "babcart",
+    "name": "BobCart",
+    "slug": "bobcart",
+    "scheme": "bobcart",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

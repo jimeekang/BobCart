@@ -3,7 +3,7 @@ set -eu
 
 MAX_GIT_FILE_BYTES="${MAX_GIT_FILE_BYTES:-5242880}"
 blocked=0
-staged_file_list="${TMPDIR:-/tmp}/babcart-staged-files.$$"
+staged_file_list="${TMPDIR:-/tmp}/bobcart-staged-files.$$"
 
 is_allowed_example_env() {
   case "$1" in
@@ -97,7 +97,7 @@ done < "$staged_file_list"
 
 if [ "$blocked" -ne 0 ]; then
   printf '%s\n' ""
-  printf '%s\n' "Commit blocked by BabCart Git safety policy."
+  printf '%s\n' "Commit blocked by BobCart Git safety policy."
   printf '%s\n' "Do not commit markdown docs, env files, secrets, generated data, or large binaries."
   printf '%s\n' "If a production asset is required, keep it small or move large assets to external storage/Git LFS."
   exit 1

@@ -56,12 +56,12 @@ This file defines how design and UI/UX work reaches implementation.
 - Paywall mock.
 - Privacy and terms access.
 
-## BabCart Visual Tokens
+## BobCart Visual Tokens
 
-Implementation source: `UI design/babcart-ui-ux-fresh-peach.png`,
-`UI design/babcart-ui-ux-full-onboarding.png`,
-`UI design/babcart-ui-ux-full-core-flow.png`,
-`UI design/babcart-ui-ux-full-support-trust.png`.
+Implementation source: `UI design/bobcart-ui-ux-fresh-peach.png`,
+`UI design/bobcart-ui-ux-full-onboarding.png`,
+`UI design/bobcart-ui-ux-full-core-flow.png`,
+`UI design/bobcart-ui-ux-full-support-trust.png`.
 
 ### Colors
 
@@ -94,7 +94,7 @@ Implementation source: `UI design/babcart-ui-ux-fresh-peach.png`,
 
 ### Screen Handoff
 
-- Auth gate: bowl mark, BabCart title, short budget/store/week copy, Apple/Google/email actions, terms/privacy microcopy.
+- Auth gate: bowl mark, BobCart title, short budget/store/week copy, Apple/Google/email actions, terms/privacy microcopy.
 - Onboarding: 11 setup steps, progress bar, step count, selectable cards/chips, location permission fallback to suburb/postcode.
 - Home: app/location header, large `What are we cooking this week?` headline, search, budget chips, dark generation panel, recent plan, weekly deal cards.
 - Generation: circular orange progress, checklist stages, retry/fallback state.

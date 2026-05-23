@@ -34,7 +34,7 @@ This file governs Git, CI, build, and beta release engineering.
 - Unit tests.
 - API tests.
 - Supabase migration/RLS tests.
-- Web build.
+- Server/API build once server routes are introduced.
 - Mobile build smoke check.
 
 ## Environment Files
@@ -45,7 +45,7 @@ This file governs Git, CI, build, and beta release engineering.
 
 ## Beta Release Checks
 
-- Vercel preview passes smoke test.
+- Server/API preview passes smoke test once server routes are introduced.
 - Supabase migrations apply cleanly.
 - iOS simulator opens app.
 - Android emulator opens app.
@@ -60,4 +60,3 @@ This file governs Git, CI, build, and beta release engineering.
 - Closed beta branch freezes after critical QA passes.
 - Only `fix/*` branches merge during freeze.
 - Every freeze fix includes a regression test or documented manual check.
-

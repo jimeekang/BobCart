@@ -1,6 +1,6 @@
 # Claude Code Harness
 
-Claude Code owns planning, design, UI/UX, and business-facing documentation for BabCart.
+Claude Code owns planning, design, UI/UX, and business-facing documentation for BobCart.
 
 ## Model
 

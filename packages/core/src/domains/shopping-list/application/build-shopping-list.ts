@@ -2,7 +2,7 @@ import type {
   DealBadge,
   IngredientCategory,
   RetailerCode,
-} from '@babcart/shared';
+} from '@bobcart/shared';
 import type { WeeklyPlan } from '../../meal-planning/application/build-weekly-plan';
 
 export type ShoppingListItem = {

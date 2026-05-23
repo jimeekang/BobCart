@@ -1,5 +1,5 @@
 {
-  "name": "babcart",
+  "name": "bobcart",
   "version": "0.1.0",
   "private": true,
   "workspaces": [
@@ -11,10 +11,10 @@
     "lint": "eslint . --max-warnings=0",
     "format:check": "prettier . --check",
     "test": "vitest run",
-    "mobile:start": "npm --workspace @babcart/mobile run start",
-    "mobile:ios": "npm --workspace @babcart/mobile run ios",
-    "mobile:android": "npm --workspace @babcart/mobile run android",
-    "mobile:web": "npm --workspace @babcart/mobile run web"
+    "mobile:start": "npm --workspace @bobcart/mobile run start",
+    "mobile:ios": "npm --workspace @bobcart/mobile run ios",
+    "mobile:android": "npm --workspace @bobcart/mobile run android",
+    "mobile:web": "npm --workspace @bobcart/mobile run web"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",

@@ -14,8 +14,8 @@
     "target": "ES2022",
     "ignoreDeprecations": "6.0",
     "paths": {
-      "@babcart/core": ["packages/core/src/index.ts"],
-      "@babcart/shared": ["packages/shared/src/index.ts"]
+      "@bobcart/core": ["packages/core/src/index.ts"],
+      "@bobcart/shared": ["packages/shared/src/index.ts"]
     }
   }
 }

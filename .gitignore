@@ -1,4 +1,4 @@
-# BabCart Git safety rules
+# BobCart Git safety rules
 # Keep planning docs, local secrets, generated output, and large binaries out of Git.
 
 docs/

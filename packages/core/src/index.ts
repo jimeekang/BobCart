@@ -21,4 +21,4 @@ export {
   cheaperSubstitutes,
   type SubstituteOption,
 } from './domains/substitution/application/substitutions';
-export { recipeSeed } from '@babcart/shared';
+export { recipeSeed } from '@bobcart/shared';

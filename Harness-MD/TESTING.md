@@ -12,7 +12,7 @@ Codex must add tests with every implementation task. Passing UI manually is not 
 - API tests.
 - Supabase migration tests.
 - RLS tests.
-- Build smoke checks for mobile and web.
+- Build smoke checks for mobile first. Add server/API smoke checks once server routes are introduced, and web smoke checks only after the web phase starts.
 
 ## Unit Tests
 
@@ -57,9 +57,8 @@ Codex must add tests with every implementation task. Passing UI manually is not 
 
 - iOS simulator smoke test.
 - Android emulator smoke test.
-- Vercel preview smoke test.
+- Server/API preview smoke test once server routes are introduced.
 - Supabase connection smoke test.
 - EAS build smoke test.
 - TestFlight install check.
 - Google Play Internal Testing install check.
-

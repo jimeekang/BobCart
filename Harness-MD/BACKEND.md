@@ -1,6 +1,6 @@
 # Backend Harness
 
-This file governs `apps/web` API routes, cron endpoints, webhooks, server adapters, and server-only jobs.
+This file governs server-only API routes, cron endpoints, webhooks, server adapters, and server-only jobs that the mobile app needs. User-facing web app, landing, and admin UI work is deferred until after the mobile MVP.
 
 ## API Ownership
 
@@ -8,6 +8,7 @@ This file governs `apps/web` API routes, cron endpoints, webhooks, server adapte
 - Business rules live in `packages/core`.
 - Request and response schemas live in `packages/shared/contracts`.
 - External SDK calls live in infrastructure adapters.
+- If Next.js is used during the mobile MVP, treat it as an API layer only, not as a web product surface.
 
 ## Required Endpoints
 
@@ -59,4 +60,3 @@ This file governs `apps/web` API routes, cron endpoints, webhooks, server adapte
 - Validate webhook signature failures.
 - Validate cron without `CRON_SECRET` returns 401.
 - Validate route handlers call use cases rather than embedding business rules.
-

@@ -1,39 +1,45 @@
-# BabCart 앱 설계 및 구축 실행 계획
+# BobCart 앱 설계 및 구축 실행 계획
 
 작성일: 2026-05-23  
 실행 시작 기준: 2026-05-25  
 기준 시장: Australia  
-문서 목적: BabCart 모바일 앱을 실제 구축하기 위한 기술 설계, 셋업 순서, 12주 실행 워크플로우 정리  
+문서 목적: BobCart 모바일 앱을 실제 구축하기 위한 기술 설계, 셋업 순서, 12주 실행 워크플로우 정리  
 대상 IDE: VS Code  
-주요 스택: React Native/Expo, Supabase, Vercel, Vercel Cron, Resend, RevenueCat, Apple/Google In-App Purchase  
+주요 스택: React Native/Expo, Supabase, 모바일용 서버 API(필요 시 Vercel/Next.js Route Handlers), Resend, RevenueCat, Apple/Google In-App Purchase
 
 ---
 
 ## 1. 최종 구축 방향 요약
 
-BabCart는 호주 20-30대를 위한 AI 장보기 절약 및 Asian-inspired meal planning 앱이다. 사용자는 예산, 식사 수, 선호 마트, 취향, 식단 제한을 입력하고, 앱은 현실적인 아시안 식단과 store-split shopping list를 생성한다.
+BobCart는 호주 20-30대를 위한 AI 장보기 절약 및 Asian-inspired meal planning 앱이다. 사용자는 예산, 식사 수, 선호 마트, 취향, 식단 제한을 입력하고, 앱은 현실적인 아시안 식단과 store-split shopping list를 생성한다.
+
+### 모바일 우선 진행 원칙
+
+현재 실행 순서는 모바일 앱을 먼저 완성하고, 웹앱은 모바일 MVP 검증 이후 별도 단계로 진행한다. 따라서 초기 12주 계획의 기준은 `apps/mobile`에서 iOS/Android 사용 흐름을 완성하는 것이다. 웹 랜딩페이지, 웹 계정 화면, 웹 admin dashboard는 지금 동시에 구현하지 않는다.
+
+다만 AI 생성, 결제 webhook, 주간 할인 동기화처럼 secret key가 필요한 작업은 모바일 앱 안에 넣을 수 없으므로, 필요 시 "사용자용 웹앱"이 아니라 모바일 앱을 위한 server-only API로만 최소 구현한다.
 
 ### 추천 아키텍처
 
 - Mobile app: React Native + Expo + TypeScript
 - iOS/Android 빌드: Expo EAS Build + EAS Submit
-- Backend/API: Vercel에 배포한 Next.js API
+- Backend/API: 모바일 앱이 호출하는 server-only API. 필요해지는 시점에 Vercel/Next.js Route Handlers 또는 Supabase Edge Functions 중 하나로 최소 구현
 - Database/Auth/Storage: Supabase
-- AI generation: Vercel API 안에서 OpenAI 또는 Vercel AI SDK 사용
+- AI generation: 서버 API 안에서 OpenAI 또는 Vercel AI SDK 사용. API key는 모바일 앱에 포함하지 않음
 - Weekly deals data: 사용자의 현재 위치 또는 suburb/postcode 검색값을 기준으로 Coles/Woolworths/ALDI의 위치별 주간 할인 데이터를 서버에서 자동 동기화하고 Supabase에 저장
 - Email: Resend, 단 MVP에서는 waitlist/feedback/transactional email부터 시작
 - Subscription: RevenueCat + Apple In-App Purchase + Google Play Billing
-- Web/Landing/Admin: Next.js on Vercel
+- Web/Landing/Admin: 모바일 MVP 이후 Phase 2로 보류
 - Analytics: PostHog 추천, Firebase Analytics 대안
 - Error monitoring: Sentry 추천
 
 ### 핵심 판단
 
-Vercel은 모바일 앱 자체를 배포하는 곳이 아니라, landing page, admin dashboard, AI API, webhook endpoint, email endpoint를 운영하는 곳으로 사용한다. iOS/Android 앱 배포는 Expo EAS, TestFlight, Google Play Console을 사용한다.
+모바일 앱 배포는 Expo EAS, TestFlight, Google Play Console을 사용한다. Vercel 또는 다른 서버 플랫폼은 모바일 앱을 배포하는 곳이 아니라, 모바일 앱이 직접 가질 수 없는 secret key 작업을 처리하는 API 계층으로만 사용한다. Landing page, admin dashboard, web account dashboard는 모바일 MVP가 실제로 작동하고 베타 피드백이 쌓인 뒤 별도 계획으로 넘어간다.
 
 ### 결제 추천
 
-BabCart Plus처럼 앱 안에서 디지털 기능을 잠금 해제하는 구독은 Apple/Google 인앱결제가 가장 안전하다. Stripe를 모바일 앱 안에서 직접 붙여 디지털 구독을 판매하는 방식은 App Store 심사 리스크가 크다. 따라서 MVP 후 유료화는 RevenueCat으로 Apple/Google 구독을 묶고, Stripe는 웹 결제 또는 B2B/오프앱 상품이 생길 때만 검토한다.
+BobCart Plus처럼 앱 안에서 디지털 기능을 잠금 해제하는 구독은 Apple/Google 인앱결제가 가장 안전하다. Stripe를 모바일 앱 안에서 직접 붙여 디지털 구독을 판매하는 방식은 App Store 심사 리스크가 크다. 따라서 MVP 후 유료화는 RevenueCat으로 Apple/Google 구독을 묶고, Stripe는 웹 결제 또는 B2B/오프앱 상품이 생길 때만 검토한다.
 
 ---
 
@@ -106,10 +112,10 @@ BabCart Plus처럼 앱 안에서 디지털 기능을 잠금 해제하는 구독�
 현재 프로젝트 루트는 `/Users/jimee/Desktop/Project/BabCart`이다. 앱 구축 시 아래 구조를 추천한다.
 
 ```text
-BabCart/
+BobCart/
   App build/
-    BabCart_App_Build_Plan_KR.md
-    BabCart_App_Build_Plan_KR.docx
+    BobCart_App_Build_Plan_KR.md
+    BobCart_App_Build_Plan_KR.docx
   business-plan/
   data/
   final data/
@@ -158,39 +164,9 @@ BabCart/
       app.config.ts
       eas.json
       package.json
-    web/
+    web/                  # Phase 2. 모바일 MVP 이후 landing/admin/web account용으로 확장
       app/
-        api/
-        admin/
       src/
-        components/
-        domains/
-          auth/
-            api/
-            infrastructure/
-          meal-planning/
-            api/
-            infrastructure/
-          shopping-list/
-            api/
-            infrastructure/
-          deals/
-            api/
-            admin/
-            infrastructure/
-          billing/
-            api/
-            admin/
-            infrastructure/
-          notifications/
-            api/
-            infrastructure/
-          feedback/
-            api/
-            admin/
-            infrastructure/
-        lib/
-        server/
       package.json
   packages/
     core/
@@ -257,9 +233,9 @@ BabCart/
 ### 구조 판단
 
 - `apps/mobile`: 실제 iOS/Android 앱
-- `apps/web`: Vercel에 배포할 landing/admin/API
+- `apps/web`: Phase 2에서 다룰 landing/admin/web account 영역. 현재 모바일 MVP 단계에서는 사용자용 웹앱을 구현하지 않는다.
 - `packages/core`: DDD 기준의 순수 business/domain logic. React Native, Next.js, Supabase, RevenueCat, Resend를 직접 import하지 않는다.
-- `packages/shared`: 모바일과 웹이 같이 쓰는 API contract, event schema, type, constants
+- `packages/shared`: 모바일 앱, 서버 API, 이후 웹앱이 같이 쓰는 API contract, event schema, type, constants
 - `packages/data-import`: recipe import, location/deal region seed, weekly deals normalize 도구
 - `supabase`: DB migration, seed data, RLS policy 관리
 - `docs`: 제품/엔지니어링/법률 문서
@@ -267,7 +243,7 @@ BabCart/
 
 ### DDD 기반 모듈 설계
 
-BabCart는 기능이 늘어날수록 결제, 회원가입, 알림, 할인 데이터, 식단 생성, 장바구니가 서로 얽히기 쉽다. 따라서 MVP부터 Domain-Driven Design과 vertical slice 구조를 같이 적용한다. 핵심 원칙은 "한 기능을 추가하거나 수정할 때 다른 기능의 내부 코드를 건드리지 않는 것"이다.
+BobCart는 기능이 늘어날수록 결제, 회원가입, 알림, 할인 데이터, 식단 생성, 장바구니가 서로 얽히기 쉽다. 따라서 MVP부터 Domain-Driven Design과 vertical slice 구조를 같이 적용한다. 핵심 원칙은 "한 기능을 추가하거나 수정할 때 다른 기능의 내부 코드를 건드리지 않는 것"이다.
 
 #### Bounded Context
 
@@ -357,13 +333,13 @@ packages/core/src/domains/billing/index.ts
 허용:
 
 ```ts
-import { canUsePlusFeature } from '@babcart/core/domains/billing'
+import { canUsePlusFeature } from '@bobcart/core/domains/billing'
 ```
 
 금지:
 
 ```ts
-import { RevenueCatBillingGateway } from '@babcart/mobile/domains/billing/infrastructure/revenuecat'
+import { RevenueCatBillingGateway } from '@bobcart/mobile/domains/billing/infrastructure/revenuecat'
 ```
 
 #### 기능 추가 절차
@@ -467,17 +443,17 @@ recipe, deal, subscription처럼 특정 기능 색깔이 강한 model은 shared-
 | Build | EAS Build |
 | Release | EAS Submit, TestFlight, Google Play Internal Testing |
 
-### Backend/Web
+### Backend/API
 
 | 영역 | 추천 |
 |---|---|
-| Hosting | Vercel |
-| Web framework | Next.js |
-| API routes | Next.js Route Handlers |
+| Hosting | 모바일 MVP에서 서버 API가 필요해지는 시점에 Vercel 또는 Supabase Edge Functions 중 선택 |
+| Web framework | 사용자용 웹앱은 Phase 2까지 보류. Next.js를 쓰더라도 MVP에서는 API route layer로만 사용 |
+| API routes | Next.js Route Handlers 또는 Supabase Edge Functions |
 | AI | Vercel AI SDK 또는 OpenAI SDK |
 | Email | Resend |
 | Webhook | RevenueCat, Stripe optional, Resend events optional |
-| Admin | Next.js protected admin dashboard |
+| Admin | 웹 admin dashboard는 Phase 2. MVP에서는 DB seed, protected endpoint, 또는 수동 운영으로 최소화 |
 
 ### Database
 
@@ -729,7 +705,7 @@ Coles/Woolworths/ALDI 실제 상품 카탈로그를 표준화한 테이블. 같�
 
 ### ingredient_product_matches
 
-BabCart 재료와 마트 상품을 연결하는 매칭 테이블. AI가 직접 가격을 단정하지 않도록 사람이 검수할 수 있는 구조를 둔다.
+BobCart 재료와 마트 상품을 연결하는 매칭 테이블. AI가 직접 가격을 단정하지 않도록 사람이 검수할 수 있는 구조를 둔다.
 
 - id: uuid
 - ingredient_id: uuid, references ingredients
@@ -898,11 +874,11 @@ AI, 결제 webhook, 이메일, 관리자 기능, 주간 할인 데이터 동기�
 
 ### 현실 판단
 
-Coles, Woolworths, Aldi 모두 소비자용 웹/앱에서 주간 스페셜과 카탈로그를 제공하지만, 위치/매장/우편번호에 따라 할인 품목과 가격이 달라질 수 있다. 따라서 BabCart는 national weekly deals 하나만 저장하는 방식으로는 충분하지 않다. 사용자의 현재 위치 또는 suburb/postcode 검색값을 기준으로 해당 retailer의 store/deal region을 찾고, 그 지역 기준의 active deal만 장바구니에 연결해야 한다.
+Coles, Woolworths, Aldi 모두 소비자용 웹/앱에서 주간 스페셜과 카탈로그를 제공하지만, 위치/매장/우편번호에 따라 할인 품목과 가격이 달라질 수 있다. 따라서 BobCart는 national weekly deals 하나만 저장하는 방식으로는 충분하지 않다. 사용자의 현재 위치 또는 suburb/postcode 검색값을 기준으로 해당 retailer의 store/deal region을 찾고, 그 지역 기준의 active deal만 장바구니에 연결해야 한다.
 
 동시에 안정적으로 외부 앱이 자유롭게 쓰는 공개 product/pricing API를 MVP 전제로 넣지 않는다. 특히 Woolworths 약관은 robot/spider/site retrieval 사용을 제한하고, ALDI legal notice도 automated access와 site data exploit을 제한한다. Coles도 웹사이트 콘텐츠 사용은 개인 목적 중심이고 별도 동의 없는 복제/재배포에 제약이 있다.
 
-따라서 BabCart는 `무허가 scraper`나 앱 클라이언트 직접 수집을 제품 핵심 인프라로 만들지 않는다. 대신 서버에 자체 `Location-based Deals Adapter API`를 만들고, 이 API가 허가된 source를 retailer별 adapter로 연결한다. 수동 CSV는 주 데이터 방식이 아니라 자동 source 실패 지역을 보정하는 admin fallback으로만 둔다.
+따라서 BobCart는 `무허가 scraper`나 앱 클라이언트 직접 수집을 제품 핵심 인프라로 만들지 않는다. 대신 서버에 자체 `Location-based Deals Adapter API`를 만들고, 이 API가 허가된 source를 retailer별 adapter로 연결한다. 수동 CSV는 주 데이터 방식이 아니라 자동 source 실패 지역을 보정하는 admin fallback으로만 둔다.
 
 데이터 출처 우선순위:
 
@@ -982,7 +958,7 @@ ingredients
 - `deal_sync_targets`: Cron이 동기화할 active region queue를 관리한다.
 - `retailer_products`: retailer별 표준 상품 카탈로그. 외부 product id, 상품명, 브랜드, pack size, product URL, image URL을 저장한다.
 - `weekly_deals`: 이번 주 활성 딜. 상품, retailer, deal type, current/was price, 유효 기간, store_id, deal_region_id, postcode/state, 출처, confidence를 저장한다.
-- `ingredient_product_matches`: BabCart 재료와 retailer 상품의 매칭. exact/substitute/brand variant/size variant를 구분하고 admin 승인 상태를 둔다.
+- `ingredient_product_matches`: BobCart 재료와 retailer 상품의 매칭. exact/substitute/brand variant/size variant를 구분하고 admin 승인 상태를 둔다.
 - `deal_sync_runs`: Vercel Cron 또는 admin fallback import 실행 로그. retailer, sync_scope, store_id, deal_region_id, postcode, 성공/실패, inserted/updated/rejected count, 오류 메시지, source metadata를 저장한다.
 - `shopping_list_items`: 사용자의 장바구니 item. 매칭된 딜이 있으면 `best_deal_id`, `deal_match_confidence`, `deal_badge_snapshot`을 저장해서 나중에 딜이 만료되어도 사용자가 본 당시의 badge와 가격 근거를 audit할 수 있다.
 
@@ -1108,7 +1084,7 @@ Onboarding 또는 Settings에 아래 항목을 추가한다.
 
 ### 추천 결제 시스템
 
-BabCart는 모바일 앱 중심이고 Plus 기능이 앱 안의 디지털 기능이므로 RevenueCat을 추천한다.
+BobCart는 모바일 앱 중심이고 Plus 기능이 앱 안의 디지털 기능이므로 RevenueCat을 추천한다.
 
 RevenueCat을 쓰는 이유:
 
@@ -1199,31 +1175,47 @@ RevenueCat을 쓰는 이유:
 
 작업:
 
-- GitHub repository 정리
-- VS Code workspace 설정
-- Node.js, Expo, EAS CLI, Supabase CLI 설치 확인
-- Apple Developer Program 가입 여부 확인
-- Google Play Console 가입 여부 확인
+#### 지금 바로 할 항목
+
+- GitHub repository 정리: 현재 변경 상태, branch 기준, 커밋 단위를 정리한다.
+- VS Code workspace 설정: 모바일 앱을 바로 실행하고 편집할 수 있게 한다.
+- Node.js와 Expo 개발 실행 확인: 로컬 emulator/simulator에서 빈 모바일 앱이 열리는지만 확인한다.
+- 앱 이름 임시 확정: 화면에 표시할 이름은 `BobCart`로 시작한다.
+- bundle id와 package name 초안 작성: 실제 등록 전까지 `com.bobcart.app` 같은 임시 기준을 둔다.
+
+#### Week 2, 로그인/저장 기능 시작 전에 할 항목
+
 - Supabase project 생성
-- Vercel project 생성
-- Resend account 생성
-- RevenueCat account 생성
-- Sentry/PostHog account 생성
-- 앱 이름, bundle id, package name 임시 확정
+- Supabase CLI 설치 확인
+- Supabase 연결 테스트
+
+#### Week 3-5, AI/deals/email 기능을 실제로 붙일 때 할 항목
+
+- 서버 API 배포 방식 확정: Vercel/Next.js Route Handlers 또는 Supabase Edge Functions 중 선택한다.
+- Resend account 생성: waitlist, feedback, transactional email을 실제 발송할 때 만든다.
+
+#### 내부 베타 빌드 직전에 할 항목
+
+- EAS CLI 설치 확인
+- Apple Developer Program 가입 여부 확인: TestFlight 배포 준비 시점에 확인한다.
+- Google Play Console 가입 여부 확인: Android internal/closed testing 준비 시점에 확인한다.
+- Sentry account 생성: 외부 테스터가 앱을 쓰기 전에 crash/error 추적을 붙인다.
+- PostHog account 생성: 외부 테스터가 앱을 쓰기 전에 onboarding, generate, shopping-list funnel만 측정한다.
+
+#### 결제 검증 직전에 할 항목
+
+- RevenueCat account 생성: paywall mock 이후 실제 entitlement, restore purchase, Apple/Google 구독 테스트가 필요할 때 만든다.
 
 산출물:
 
 - 기술 스택 결정표
 - `.env.example`
-- Supabase project
-- Vercel project
 - 앱 package naming convention
 
 완료 기준:
 
 - 로컬에서 빈 Expo 앱이 iOS simulator 또는 Android emulator에서 실행된다.
-- Vercel preview deployment가 생성된다.
-- Supabase 연결 테스트가 성공한다.
+- Phase 0에서는 Supabase, EAS, App Store, Google Play, Resend, RevenueCat, Sentry, PostHog 계정을 만들지 않아도 된다.
 
 ### Week 1: 프로젝트 골격 구축
 
@@ -1231,12 +1223,11 @@ RevenueCat을 쓰는 이유:
 
 목표:
 
-- mobile/web/shared/supabase 기본 구조를 만든다.
+- mobile/shared/supabase 기본 구조를 만든다. 사용자용 웹앱 구조는 만들지 않는다.
 
 작업:
 
 - `apps/mobile` Expo TypeScript 프로젝트 생성
-- `apps/web` Next.js 프로젝트 생성
 - `packages/shared` 생성
 - `packages/core` 생성
 - bounded context별 기본 폴더 생성: `auth`, `onboarding`, `location`, `deals`, `meal-planning`, `shopping-list`, `billing`, `notifications`, `feedback`, `analytics`
@@ -1252,9 +1243,8 @@ RevenueCat을 쓰는 이유:
 완료 기준:
 
 - 모바일 앱이 개발 모드에서 열린다.
-- 웹 앱이 Vercel preview로 배포된다.
-- `packages/core`의 순수 TypeScript module을 mobile/web에서 import할 수 있다.
-- 공통 타입을 mobile/web에서 import할 수 있다.
+- `packages/core`의 순수 TypeScript module을 mobile에서 import할 수 있다.
+- 공통 타입을 mobile과 서버 API에서 재사용할 수 있는 형태로 정리되어 있다.
 
 ### Week 2: Supabase Auth와 기본 데이터
 
@@ -1266,6 +1256,9 @@ RevenueCat을 쓰는 이유:
 
 작업:
 
+- Supabase project 생성
+- Supabase CLI 설치 확인
+- Supabase 연결 테스트
 - Supabase migration 구조 생성
 - `profiles`, `user_preferences` 테이블 생성
 - RLS policy 작성
@@ -1440,7 +1433,7 @@ RevenueCat을 쓰는 이유:
 
 목표:
 
-- BabCart의 차별점인 "더 싸게/더 구하기 쉽게" 기능을 만든다.
+- BobCart의 차별점인 "더 싸게/더 구하기 쉽게" 기능을 만든다.
 
 작업:
 
@@ -1616,7 +1609,7 @@ RevenueCat을 쓰는 이유:
 13. error/loading/empty state 추가
 14. iOS/Android 양쪽 수동 테스트
 15. PR review에서 context boundary 확인
-16. Vercel preview와 Expo build 확인
+16. Expo build 확인. 서버 API를 건드린 경우에만 server/API preview 확인
 
 ### DDD 코드 리뷰 체크리스트
 
@@ -1722,25 +1715,25 @@ RevenueCat을 쓰는 이유:
 
 ## 13. 추가 추천 항목
 
-### 반드시 추가 추천
+### 시점별 추가 추천
 
 1. Sentry
-   - 모바일 crash와 Vercel API error를 추적한다.
+   - 내부 베타 빌드 직전에 붙인다. 모바일 crash와 서버 API error를 추적한다.
 
 2. PostHog
-   - activation, retention, paywall click, share rate를 추적한다.
+   - 내부 베타 빌드 직전에 붙인다. activation, retention, paywall click, share rate를 추적한다.
 
 3. Feature flag
    - Plus, paywall, AI model, prompt version을 서버에서 켜고 끌 수 있게 한다.
 
 4. Admin dashboard
-   - 레시피 검수, 가격 관측값 수정, location-based deals sync/review, region fallback import, feedback 확인, prompt version 성능 비교가 필요하다.
+   - 모바일 MVP 이후 Phase 2에서 만든다. 레시피 검수, 가격 관측값 수정, location-based deals sync/review, region fallback import, feedback 확인, prompt version 성능 비교가 필요하다.
 
 5. Privacy/legal 문서
    - 호주 시장이므로 OAIC privacy, ACCC savings claim, retailer data rights, Spam Act email consent를 고려해야 한다.
 
 6. App Store 준비
-   - Apple Developer, Google Play Console, bundle id, package name, screenshots, app privacy details를 초기에 준비한다.
+   - 내부 베타 빌드 직전에 Apple Developer, Google Play Console, bundle id, package name, screenshots, app privacy details를 준비한다.
 
 7. Data quality workflow
    - AI만 믿지 말고 human-reviewed recipe template과 ingredient dictionary를 운영한다.
@@ -1780,29 +1773,29 @@ RevenueCat을 쓰는 이유:
 문서 승인 후 실제 앱 제작은 아래 순서로 시작한다.
 
 1. `apps/mobile` Expo TypeScript 프로젝트 생성
-2. `apps/web` Next.js 프로젝트 생성
-3. `packages/core`와 `packages/shared` 생성
-4. DDD bounded context 기본 폴더 생성
-5. shared-kernel 기본 타입 작성
-6. ESLint/import boundary 규칙 또는 코드리뷰 체크리스트 적용
-7. Supabase project 연결
-8. `.env.example` 작성
-9. `auth` context와 profiles/preferences migration 작성
-10. 모바일 로그인 화면 구현
-11. `onboarding` context와 onboarding flow 구현
-12. recipe/ingredient import
-13. `location` context와 `retailer_stores`, `deal_regions`, `deal_sync_targets` 테이블 구현
-14. `deals` context와 `weekly_deals` 테이블 구현
-15. location search와 deal region resolver 구현
-16. location-based deals adapter skeleton 구현
-17. ingredient-product matching seed 작성
-18. `meal-planning` context와 AI generation API 구현
-19. meal plan result screen 구현
-20. `shopping-list` context와 shopping list 구현
-21. selected location 기준 deal badge와 deal detail bottom sheet 구현
-22. substitution engine 구현
-23. `billing` context skeleton과 paywall mock 구현
-24. `notifications` context skeleton과 notification preference 구현
+2. `packages/core`와 `packages/shared` 생성
+3. DDD bounded context 기본 폴더 생성
+4. shared-kernel 기본 타입 작성
+5. ESLint/import boundary 규칙 또는 코드리뷰 체크리스트 적용
+6. Supabase project 연결
+7. `.env.example` 작성
+8. `auth` context와 profiles/preferences migration 작성
+9. 모바일 로그인 화면 구현
+10. `onboarding` context와 onboarding flow 구현
+11. recipe/ingredient import
+12. `location` context와 `retailer_stores`, `deal_regions`, `deal_sync_targets` 테이블 구현
+13. `deals` context와 `weekly_deals` 테이블 구현
+14. location search와 deal region resolver 구현
+15. location-based deals adapter skeleton 구현
+16. ingredient-product matching seed 작성
+17. 모바일에서 호출할 최소 server-only AI generation API 구현
+18. meal plan result screen 구현
+19. `shopping-list` context와 shopping list 구현
+20. selected location 기준 deal badge와 deal detail bottom sheet 구현
+21. substitution engine 구현
+22. `billing` context skeleton과 paywall mock 구현
+23. `notifications` context skeleton과 notification preference 구현
+24. 모바일 MVP가 end-to-end로 안정화된 뒤 웹 landing/admin/account dashboard 계획을 별도 Phase 2로 작성
 25. analytics/Sentry 연결
 26. TestFlight/Google Play internal build
 
@@ -1841,6 +1834,6 @@ RevenueCat을 쓰는 이유:
 
 ## 16. 최종 추천
 
-BabCart는 처음부터 모든 기능을 만드는 앱이 아니라, "내 위치 기준 이번 주 예산으로 뭘 먹고 무엇을 살지"를 60초 안에 해결하는 앱으로 시작해야 한다. 기술적으로는 React Native/Expo + Supabase + Vercel API 조합이 가장 빠르고, 코드 구조는 DDD bounded context 기준으로 `auth`, `billing`, `notifications`, `deals`, `meal-planning`, `shopping-list`를 분리하는 것이 맞다. 주간 할인 데이터는 location-aware approved feed 또는 licensed provider를 우선하고 admin import는 실패 지역 보정용 fallback으로만 둔다. 결제는 RevenueCat + Apple/Google IAP가 가장 안전하다.
+BobCart는 처음부터 모든 기능을 만드는 앱이 아니라, "내 위치 기준 이번 주 예산으로 뭘 먹고 무엇을 살지"를 60초 안에 해결하는 앱으로 시작해야 한다. 기술적으로는 React Native/Expo + Supabase + Vercel API 조합이 가장 빠르고, 코드 구조는 DDD bounded context 기준으로 `auth`, `billing`, `notifications`, `deals`, `meal-planning`, `shopping-list`를 분리하는 것이 맞다. 주간 할인 데이터는 location-aware approved feed 또는 licensed provider를 우선하고 admin import는 실패 지역 보정용 fallback으로만 둔다. 결제는 RevenueCat + Apple/Google IAP가 가장 안전하다.
 
 첫 12주는 결제보다 activation, 생성 품질, shopping list 사용률, 할인 badge 신뢰도, share rate를 증명하는 것이 우선이다. 유료화는 public beta에서 paywall mock으로 수요를 검증한 뒤 붙이는 것이 맞다.

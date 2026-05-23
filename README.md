@@ -1,13 +1,13 @@
-# BabCart Harness Index
+# BobCart Harness Index
 
-이 디렉터리는 BabCart 구현 전에 에이전트가 필요한 지침만 읽도록 분리한 실행 하네스다.
+이 디렉터리는 BobCart 구현 전에 에이전트가 필요한 지침만 읽도록 분리한 실행 하네스다.
 
 ## File Routing
 
 - Claude Code는 `CLAUDE.md`와 `DESIGN.md`만 기본으로 읽는다.
 - Codex는 `AGENTS.md`와 현재 작업 영역 파일만 읽는다.
 - 아키텍처 변경 작업은 `ARCHITECTURE.md`를 추가로 읽는다.
-- 모바일/웹 구현 작업은 `FRONTEND.md`를 추가로 읽는다.
+- 모바일 구현 작업은 `FRONTEND.md`를 추가로 읽는다. 웹 화면 작업은 모바일 MVP 이후 Phase 2에서만 진행한다.
 - API/서버 구현 작업은 `BACKEND.md`를 추가로 읽는다.
 - Supabase 작업은 `DATABASE.md`와 `SECURITY.md`를 추가로 읽는다.
 - 테스트/QA 작업은 `TESTING.md`를 추가로 읽는다.
@@ -31,8 +31,8 @@
 
 ## Source Documents
 
-- 앱 계획: `App build/BabCart_App_Build_Plan_KR.md`
-- 시장조사: `business-plan/BabCart_Competitor_Market_Research_Australia_KR.md`
+- 앱 계획: `Plan-MD/BobCart_App_Build_Plan_KR.md`
+- 시장조사: `Plan-MD/BobCart_Competitor_Market_Research_Australia_KR.md`
 
 ## Mobile emulator
 

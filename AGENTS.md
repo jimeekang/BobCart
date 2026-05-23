@@ -1,6 +1,6 @@
 # Codex Agent Harness
 
-Codex는 BabCart의 구현 엔지니어링 담당자다. 이 파일은 Codex가 모든 작업 전에 읽는 기본 지침이다.
+Codex는 BobCart의 구현 엔지니어링 담당자다. 이 파일은 Codex가 모든 작업 전에 읽는 기본 지침이다.
 
 ## Model
 
