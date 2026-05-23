@@ -5,6 +5,8 @@
 *.md
 *.mdx
 *.markdown
+!README.md
+!**/README.md
 docs/
 App build/
 business-plan/
