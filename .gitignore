@@ -1,12 +1,6 @@
 # BabCart Git safety rules
 # Keep planning docs, local secrets, generated output, and large binaries out of Git.
 
-# Markdown / planning documents
-*.md
-*.mdx
-*.markdown
-!README.md
-!**/README.md
 docs/
 App build/
 business-plan/
