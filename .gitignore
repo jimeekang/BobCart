@@ -1,0 +1,135 @@
+# BabCart Git safety rules
+# Keep planning docs, local secrets, generated output, and large binaries out of Git.
+
+# Markdown / planning documents
+*.md
+*.mdx
+*.markdown
+docs/
+App build/
+business-plan/
+
+# Local environment and secret files
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!.env.sample
+!.env.template
+.envrc
+.envrc.*
+
+# Credentials, keys, certificates, signing assets
+*.pem
+*.key
+*.p8
+*.p12
+*.cer
+*.crt
+*.csr
+*.asc
+*.gpg
+*.jks
+*.keystore
+*.mobileprovision
+*.provisionprofile
+id_rsa
+id_ed25519
+service-account*.json
+*service-account*.json
+*credentials*.json
+*secret*.json
+secrets/
+credentials/
+private/
+keys/
+certs/
+
+# Platform and service local state
+.vercel/
+.supabase/
+.expo/
+.eas/
+
+# Dependencies and generated build output
+node_modules/
+.turbo/
+.next/
+out/
+dist/
+build/
+coverage/
+web-build/
+ios/build/
+android/build/
+android/.gradle/
+Pods/
+DerivedData/
+
+# Mobile app build artifacts
+*.apk
+*.aab
+*.ipa
+*.dSYM.zip
+android/app/google-services.json
+ios/GoogleService-Info.plist
+
+# Local data, exports, and database dumps
+data/
+data list/
+final data/
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+*.dump
+*.bak
+*.backup
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.ndjson
+*.jsonl
+
+# Large document, archive, media, and design binaries
+*.doc
+*.docx
+*.docs
+*.pdf
+*.ppt
+*.pptx
+*.pages
+*.numbers
+*.keynote
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.gz
+*.bz2
+*.xz
+*.dmg
+*.iso
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.aiff
+*.psd
+*.ai
+*.sketch
+*.fig
+
+# Logs and machine-local files
+*.log
+logs/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,104 @@
+#!/usr/bin/env sh
+set -eu
+
+MAX_GIT_FILE_BYTES="${MAX_GIT_FILE_BYTES:-5242880}"
+blocked=0
+staged_file_list="${TMPDIR:-/tmp}/babcart-staged-files.$$"
+
+is_allowed_example_env() {
+  case "$1" in
+    *.env.example|*.env.sample|*.env.template|.env.example|.env.sample|.env.template)
+      return 0
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+}
+
+is_blocked_path() {
+  path="$1"
+
+  case "$path" in
+    *.md|*.mdx|*.markdown)
+      return 0
+      ;;
+    "App build/"*|business-plan/*|data/*|"data list/"*|"final data/"*)
+      return 0
+      ;;
+  esac
+
+  if is_allowed_example_env "$path"; then
+    return 1
+  fi
+
+  case "$path" in
+    .env|.env.*|*.env|*.env.*|.envrc|.envrc.*)
+      return 0
+      ;;
+    *.pem|*.key|*.p8|*.p12|*.cer|*.crt|*.csr|*.asc|*.gpg|*.jks|*.keystore)
+      return 0
+      ;;
+    *.mobileprovision|*.provisionprofile|id_rsa|id_ed25519)
+      return 0
+      ;;
+    service-account*.json|*service-account*.json|*credentials*.json|*secret*.json)
+      return 0
+      ;;
+    secrets/*|credentials/*|private/*|keys/*|certs/*)
+      return 0
+      ;;
+    .vercel/*|.supabase/*|.expo/*|.eas/*)
+      return 0
+      ;;
+    *.apk|*.aab|*.ipa|*.dSYM.zip|android/app/google-services.json|ios/GoogleService-Info.plist)
+      return 0
+      ;;
+    *.sqlite|*.sqlite3|*.db|*.db3|*.dump|*.bak|*.backup|*.csv|*.tsv|*.xlsx|*.xls|*.parquet|*.ndjson|*.jsonl)
+      return 0
+      ;;
+    *.doc|*.docx|*.pdf|*.ppt|*.pptx|*.pages|*.numbers|*.keynote)
+      return 0
+      ;;
+    *.zip|*.tar|*.tar.gz|*.tgz|*.rar|*.7z|*.gz|*.bz2|*.xz|*.dmg|*.iso)
+      return 0
+      ;;
+    *.mp4|*.mov|*.avi|*.mkv|*.webm|*.mp3|*.wav|*.aiff|*.psd|*.ai|*.sketch|*.fig)
+      return 0
+      ;;
+  esac
+
+  return 1
+}
+
+cleanup() {
+  rm -f "$staged_file_list"
+}
+
+trap cleanup EXIT INT TERM
+
+git diff --cached --name-only --diff-filter=ACMR > "$staged_file_list"
+
+while IFS= read -r path; do
+  if is_blocked_path "$path"; then
+    printf '%s\n' "Blocked from commit: $path"
+    blocked=1
+    continue
+  fi
+
+  if [ -f "$path" ]; then
+    size="$(wc -c < "$path" | tr -d ' ')"
+    if [ "$size" -gt "$MAX_GIT_FILE_BYTES" ]; then
+      printf '%s\n' "Blocked large file: $path (${size} bytes, limit ${MAX_GIT_FILE_BYTES})"
+      blocked=1
+    fi
+  fi
+done < "$staged_file_list"
+
+if [ "$blocked" -ne 0 ]; then
+  printf '%s\n' ""
+  printf '%s\n' "Commit blocked by BabCart Git safety policy."
+  printf '%s\n' "Do not commit markdown docs, env files, secrets, generated data, or large binaries."
+  printf '%s\n' "If a production asset is required, keep it small or move large assets to external storage/Git LFS."
+  exit 1
+fi

@@ -1,0 +1,31 @@
+{
+  "name": "babcart",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0",
+    "format:check": "prettier . --check",
+    "test": "vitest run",
+    "mobile:start": "npm --workspace @babcart/mobile run start",
+    "mobile:ios": "npm --workspace @babcart/mobile run ios",
+    "mobile:android": "npm --workspace @babcart/mobile run android",
+    "mobile:web": "npm --workspace @babcart/mobile run web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "prettier": "^3.7.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.59.4",
+    "vitest": "^4.0.0"
+  },
+  "overrides": {
+    "react": "19.2.3",
+    "react-native": "0.85.3"
+  }
+}

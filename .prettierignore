@@ -1,0 +1,10 @@
+App build/
+UI design/
+business-plan/
+data/
+data list/
+final data/
+node_modules/
+**/node_modules/
+**/.expo/
+**/package-lock.json
