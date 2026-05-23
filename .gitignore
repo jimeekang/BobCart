@@ -2,8 +2,6 @@
 # Keep planning docs, local secrets, generated output, and large binaries out of Git.
 
 docs/
-App build/
-business-plan/
 
 # Local environment and secret files
 .env
