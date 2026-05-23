@@ -52,6 +52,19 @@ Run on the Android Emulator:
 
 ```sh
 npm run mobile:android
+
 ```
 
-iOS requires Xcode and an installed iOS Simulator runtime. Android requires Android Studio and an available Android Emulator.
+Run on the both Emulators:
+
+```sh
+npm run mobile:start
+i
+a
+
+```
+
+
+- iOS requires Xcode and an installed iOS Simulator runtime. 
+
+- Android requires Android Studio and an available Android Emulator.

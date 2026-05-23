@@ -28,6 +28,23 @@ export default [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@bobcart/core/src/*', '@bobcart/shared/src/*'],
+              message:
+                'Import through public package exports: @bobcart/core or @bobcart/shared.',
+            },
+            {
+              group: ['@bobcart/core/src/domains/*/*'],
+              message:
+                'Do not import bounded context internals across package boundaries.',
+            },
+          ],
+        },
+      ],
     },
   },
 ];

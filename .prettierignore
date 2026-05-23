@@ -8,3 +8,9 @@ node_modules/
 **/node_modules/
 **/.expo/
 **/package-lock.json
+
+# Human-authored planning and agent handoff documents keep manual layout.
+AGENTS.md
+CLAUDE.md
+Harness-MD/
+Plan-MD/

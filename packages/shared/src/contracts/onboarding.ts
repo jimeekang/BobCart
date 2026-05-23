@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { retailerCodeSchema } from '../shared-kernel/retailer-code';
+
 export const budgetOptionSchema = z.union([
   z.literal(3000),
   z.literal(5000),
@@ -7,12 +9,7 @@ export const budgetOptionSchema = z.union([
   z.literal(10000),
 ]);
 
-export const retailerSchema = z.enum([
-  'coles',
-  'woolworths',
-  'aldi',
-  'asian_grocer',
-]);
+export const retailerSchema = retailerCodeSchema;
 export const householdSchema = z.enum(['solo', 'couple', 'share_house']);
 export const locationModeSchema = z.enum(['permission', 'postcode']);
 export const permissionSchema = z.enum(['unknown', 'granted', 'denied']);
@@ -75,4 +72,4 @@ export const onboardingPreferencesSchema = z.object({
 });
 
 export type OnboardingPreferences = z.infer<typeof onboardingPreferencesSchema>;
-export type RetailerCode = z.infer<typeof retailerSchema>;
+export type OnboardingRetailerCode = z.infer<typeof retailerSchema>;
