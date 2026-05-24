@@ -6,16 +6,22 @@ import {
   Bell,
   Bookmark,
   CalendarDays,
+  CircleUserRound,
   Home,
-  LogOut,
   ShoppingCart,
 } from 'lucide-react-native';
 
 import { bobCartTokens as tokens, globalStyles } from '../styles/global';
-import { useAuth } from '../features/auth/AuthProvider';
+import { ProfileSettingsScreen } from '../features/auth/ProfileSettingsScreen';
 import { CartTabContent } from './CartTabContent';
 import { HomeTabContent } from './HomeTabContent';
 import { mainAppTabs, type MainTabKey } from './main-app-content';
+import {
+  closeProfileSettings,
+  initialMainViewState,
+  openProfileSettings,
+  selectMainTab,
+} from './main-app-navigation';
 import { PlanTabContent } from './PlanTabContent';
 import { SavedTabContent } from './SavedTabContent';
 
@@ -37,8 +43,15 @@ function ActiveContent({ tab }: { tab: MainTabKey }) {
 }
 
 export function MainAppScreen() {
-  const { signOut } = useAuth();
-  const [activeTab, setActiveTab] = useState<MainTabKey>('home');
+  const [navigation, setNavigation] = useState(initialMainViewState);
+
+  if (navigation.profileOpen) {
+    return (
+      <ProfileSettingsScreen
+        onBack={() => setNavigation((current) => closeProfileSettings(current))}
+      />
+    );
+  }
 
   return (
     <SafeAreaView style={globalStyles.safe}>
@@ -58,10 +71,12 @@ export function MainAppScreen() {
             <Bell color={tokens.colors.ink} size={18} />
           </Pressable>
           <Pressable
-            onPress={() => void signOut()}
+            onPress={() =>
+              setNavigation((current) => openProfileSettings(current))
+            }
             style={globalStyles.iconButton}
           >
-            <LogOut color={tokens.colors.ink} size={18} />
+            <CircleUserRound color={tokens.colors.ink} size={18} />
           </Pressable>
         </View>
       </View>
@@ -69,17 +84,19 @@ export function MainAppScreen() {
         contentContainerStyle={globalStyles.appScroll}
         showsVerticalScrollIndicator={false}
       >
-        <ActiveContent tab={activeTab} />
+        <ActiveContent tab={navigation.activeTab} />
       </ScrollView>
       <View style={globalStyles.bottomNav}>
         {mainAppTabs.map((tab) => {
           const Icon = tabIcons[tab.key];
-          const active = tab.key === activeTab;
+          const active = tab.key === navigation.activeTab;
           const color = active ? tokens.colors.orange : tokens.colors.inkFaint;
           return (
             <Pressable
               key={tab.key}
-              onPress={() => setActiveTab(tab.key)}
+              onPress={() =>
+                setNavigation((current) => selectMainTab(current, tab.key))
+              }
               style={globalStyles.tabItem}
             >
               <Icon color={color} size={20} />

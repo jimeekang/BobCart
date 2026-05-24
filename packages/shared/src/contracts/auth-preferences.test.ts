@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   onboardingPreferencesSchema,
+  loadOnboardingPreferencesPayloadSchema,
+  loadUserProfilePayloadSchema,
   saveOnboardingPreferencesPayloadSchema,
+  updateUserProfilePayloadSchema,
   userProfileSchema,
   userStorePreferenceSchema,
 } from '../index';
@@ -61,6 +64,9 @@ describe('auth and preference contracts', () => {
     });
 
     expect(payload.preferences.stores).toEqual(['coles', 'aldi']);
+    expect(loadOnboardingPreferencesPayloadSchema.parse({ userId })).toEqual({
+      userId,
+    });
   });
 
   it('stores selected retailer region preferences separately', () => {
@@ -77,5 +83,16 @@ describe('auth and preference contracts', () => {
     });
 
     expect(parsed.dealRegion).toBe('sydney-cbd');
+  });
+
+  it('parses profile load and update payloads', () => {
+    expect(loadUserProfilePayloadSchema.parse({ userId })).toEqual({ userId });
+
+    const update = updateUserProfilePayloadSchema.parse({
+      displayName: '  BobCart tester  ',
+      userId,
+    });
+
+    expect(update.displayName).toBe('BobCart tester');
   });
 });

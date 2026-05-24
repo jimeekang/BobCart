@@ -20,19 +20,22 @@
   - Current flow: signed-in users go to the main app tabs, not directly to the onboarding preference form.
 - [x] Split auth UI and main app styles into global style modules under `apps/mobile/src/styles`.
   - Evidence: `global.ts` composes `global-foundation`, `global-controls`, `global-feature`, `global-auth`, and `global-app`.
+- [x] Added local-test profile settings/edit flow.
+  - Evidence: `ProfileSettingsScreen`, `LocalProfileRepository`, `profile-persistence.test.ts`, and `local-profile-repository.test.ts`.
+  - Current scope: edits use the current local test login user id `11111111-1111-4111-8111-111111111111` and persist to device storage.
+  - Later Supabase scope: add `SupabaseProfileRepository` against `public.profiles` and keep using the same core `ProfileRepository`, `refreshProfile`, and `updateProfile` use cases with the active Supabase session user id.
 
 ## Task 1: Contracts and Core Rules
 
 - [x] Write tests for onboarding payload validation, location-denial fallback, and profile ownership DTO parsing.
   - Evidence: `auth-preferences.test.ts` covers profile/preference DTO parsing; `onboarding.test.ts` covers denied location postcode fallback.
-- [ ] Add Zod schemas for `UserProfile`, `PreferenceRecord`, `UserStorePreference`, and save/load payloads.
-  - Completed: `UserProfile`, `PreferenceRecord`, `UserStorePreference`, and save payload schema.
-  - Missing: explicit load payload schema. Current load path validates `userId` inside the core use case instead of using a shared load DTO.
-- [ ] Add core `ProfileRepository` and `PreferenceRepository` ports with use cases: `savePreferences`, `loadPreferences`, `refreshProfile`.
-  - Completed: `PreferenceRepository`, `saveOnboardingPreferences`, and `loadOnboardingPreferences`.
-  - Missing: `ProfileRepository` and `refreshProfile`.
+- [x] Add Zod schemas for `UserProfile`, `PreferenceRecord`, `UserStorePreference`, and save/load payloads.
+  - Evidence: `loadOnboardingPreferencesPayloadSchema`, `loadUserProfilePayloadSchema`, `updateUserProfilePayloadSchema`, and existing profile/preference record schemas in `packages/shared/src/contracts/auth.ts`.
+- [x] Add core `ProfileRepository` and `PreferenceRepository` ports with use cases: `savePreferences`, `loadPreferences`, `refreshProfile`.
+  - Evidence: `ProfileRepository`, `refreshProfile`, `updateProfile`, `PreferenceRepository`, `saveOnboardingPreferences`, and `loadOnboardingPreferences`.
+  - Ownership guardrail: profile update derives the owner from `AuthSession.userId`; UI callers do not provide an arbitrary target user id.
 - [x] Run targeted core/shared tests.
-  - Evidence from this review: `npm test packages/core/src/__tests__/onboarding.test.ts packages/shared/src/__tests__/shared-kernel.test.ts` passed.
+  - Evidence from this review: targeted auth/profile/onboarding/shared tests passed.
 - [x] Export implemented artifacts through package public `index.ts` files.
   - Evidence: `packages/core/src/index.ts` and `packages/shared/src/index.ts`.
 
@@ -71,8 +74,9 @@
 ## Task 4: Preference Repository and UI Flow
 
 - [ ] Implement Supabase-backed `ProfileRepository` and `PreferenceRepository` adapters outside domain code.
-  - Completed: `SupabasePreferenceRepository`.
-  - Missing: `SupabaseProfileRepository` because core `ProfileRepository` is not defined yet.
+  - Completed: `SupabasePreferenceRepository` and local-test `LocalProfileRepository`.
+  - Missing: `SupabaseProfileRepository` for real Supabase sessions.
+  - Later path: implement `apps/mobile/src/features/auth/supabase-profile-repository.ts` using the active Supabase JWT so RLS enforces `(select auth.uid()) = id`.
 - [ ] Build a preference form that supports budget, meal count, household, preferred stores, suburb/postcode, deal preferences, and location permission denial.
   - Completed: budget, meal count, preferred stores, suburb/postcode, deal preferences, and location permission denial.
   - Missing: household UI. The current signed-in route also opens `MainAppScreen`, so `PreferenceScreen` is not part of the primary navigation flow.
@@ -96,26 +100,22 @@
 
 ## Open Items And Resolution Plan
 
-1. **Shared load payload schema is missing.**
-   - Cause: the current load path validates `userId` directly in `loadOnboardingPreferences`, while save uses a shared Zod DTO.
-   - Resolution: add `loadOnboardingPreferencesPayloadSchema` to `packages/shared/src/contracts/auth.ts`, add shared/core tests for invalid UUID and valid UUID, then switch the core load use case to parse that DTO.
+1. **Supabase profile adapter is still missing.**
+   - Cause: current app testing intentionally uses local test login to avoid Supabase email OTP send limits, and that local user has no Supabase JWT.
+   - Resolution: add `SupabaseProfileRepository` after real auth sessions are stable. It should query/update `public.profiles` through the logged-in Supabase client, never with service role keys in mobile.
 
-2. **Profile read use case and adapter are missing.**
-   - Cause: auth UI currently needs only the session user id/email, and profile row creation is handled at database trigger level.
-   - Resolution: add `ProfileRepository` in `packages/core/src/domains/auth/ports`, add `refreshProfile` in auth application code, implement `SupabaseProfileRepository` in mobile infrastructure, and load profile display fields after session refresh.
-
-3. **Remote RLS behavior is not fully covered by the SQL test.**
+2. **Remote RLS behavior is not fully covered by the SQL test.**
    - Cause: the SQL test validates owner read and cross-user denial, but not owner insert/update/delete as `authenticated`.
    - Resolution: expand `supabase/tests/week_2_auth_preferences_rls.sql` with owner insert/update/delete assertions inside a rollback transaction, then add a repeatable command for Supabase CLI or MCP execution.
 
-4. **AuthProvider state tests are missing.**
+3. **AuthProvider state tests are missing.**
    - Cause: current tests stop at repository and callback boundaries, and no React Native component testing harness is configured.
    - Resolution: either add `@testing-library/react-native` with Vitest setup or extract the auth state transition logic into a pure reducer and test loading/signed-out/signed-in/error transitions there.
 
-5. **Preference form is not the signed-in entry flow and lacks household UI.**
+4. **Preference form is not the signed-in entry flow and lacks household UI.**
    - Cause: the latest product need prioritized a local test login and main app tabs so screens can be built without Supabase email limits.
    - Resolution: add a setup/settings entry point from `MainAppScreen`, wire `PreferenceScreen` into navigation, and add household controls using the existing `OptionChips` pattern.
 
-6. **Preference retry state is missing.**
+5. **Preference retry state is missing.**
    - Cause: save/load errors render message text, but no explicit retry control is shown after failure.
    - Resolution: add a retry pressable that calls the same `load` or `save` command depending on the failed operation, and add tests around the state transition.

@@ -9,6 +9,7 @@ export {
   type DateRange,
   type ResultShape,
   type RetailerCodeShape,
+  type UserProfile,
 } from '@bobcart/shared';
 export {
   boundedContexts,
@@ -19,13 +20,17 @@ export {
   type ContextLayer,
 } from './domains';
 export {
+  refreshProfile,
   refreshSession,
   signInWithOtp,
   signOut,
+  updateProfile,
   type AuthSession,
   type OtpAuthRepository,
   type OtpSignInCommand,
   type OtpSignInResult,
+  type ProfileRepository,
+  type ProfileUpdate,
   type SessionRepository,
 } from './domains/auth';
 export {

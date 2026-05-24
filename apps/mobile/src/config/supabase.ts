@@ -1,8 +1,9 @@
 import 'react-native-url-polyfill/auto';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AuthClient, processLock } from '@supabase/auth-js';
+import { PostgrestClient } from '@supabase/postgrest-js';
 import { AppState, Platform } from 'react-native';
-import { createClient, processLock } from '@supabase/supabase-js';
 
 import {
   createMobilePublicEnvironment,
@@ -19,22 +20,53 @@ const publicEnvironment = createMobilePublicEnvironment({
 export const supabasePublicConfig =
   resolveSupabasePublicConfig(publicEnvironment);
 
+const createAuthenticatedFetch = (
+  auth: InstanceType<typeof AuthClient>,
+  publicKey: string,
+) => {
+  const nativeFetch = globalThis.fetch.bind(globalThis);
+  return async (input: RequestInfo | URL, init?: RequestInit) => {
+    const { data } = await auth.getSession();
+    const token = data.session?.access_token ?? publicKey;
+    const headers = new Headers(init?.headers);
+    headers.set('apikey', publicKey);
+    headers.set('Authorization', `Bearer ${token}`);
+    return nativeFetch(input, { ...init, headers });
+  };
+};
+
 export const supabase = supabasePublicConfig
-  ? createClient(supabasePublicConfig.url, supabasePublicConfig.key, {
-      auth: {
+  ? (() => {
+      const auth = new AuthClient({
+        url: `${supabasePublicConfig.url}/auth/v1`,
+        headers: {
+          apikey: supabasePublicConfig.key,
+          Authorization: `Bearer ${supabasePublicConfig.key}`,
+        },
         ...(Platform.OS !== 'web' ? { storage: AsyncStorage } : {}),
         autoRefreshToken: true,
         detectSessionInUrl: false,
         lock: processLock,
         persistSession: true,
-      },
-    })
+      });
+      const rest = new PostgrestClient(`${supabasePublicConfig.url}/rest/v1`, {
+        fetch: createAuthenticatedFetch(auth, supabasePublicConfig.key),
+        headers: { apikey: supabasePublicConfig.key },
+        schema: 'public',
+      });
+      return {
+        auth,
+        from: rest.from.bind(rest),
+      };
+    })()
   : null;
+
+export type SupabaseMobileClient = NonNullable<typeof supabase>;
 
 if (supabase && Platform.OS !== 'web') {
   AppState.addEventListener('change', (state) => {
     if (state === 'active') {
-      supabase.auth.startAutoRefresh();
+      void supabase.auth.startAutoRefresh();
     } else {
       supabase.auth.stopAutoRefresh();
     }

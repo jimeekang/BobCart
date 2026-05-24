@@ -18,6 +18,19 @@ export const saveOnboardingPreferencesPayloadSchema = z.object({
   preferences: onboardingPreferencesSchema,
 });
 
+export const loadOnboardingPreferencesPayloadSchema = z.object({
+  userId: uuidSchema,
+});
+
+export const loadUserProfilePayloadSchema = z.object({
+  userId: uuidSchema,
+});
+
+export const updateUserProfilePayloadSchema = z.object({
+  userId: uuidSchema,
+  displayName: z.string().trim().min(1).max(80).nullable(),
+});
+
 export const preferenceRecordSchema =
   saveOnboardingPreferencesPayloadSchema.extend({
     updatedAt: isoDateTimeSchema,
@@ -37,6 +50,15 @@ export const userStorePreferenceSchema = z.object({
 
 export type SaveOnboardingPreferencesPayload = z.infer<
   typeof saveOnboardingPreferencesPayloadSchema
+>;
+export type LoadOnboardingPreferencesPayload = z.infer<
+  typeof loadOnboardingPreferencesPayloadSchema
+>;
+export type LoadUserProfilePayload = z.infer<
+  typeof loadUserProfilePayloadSchema
+>;
+export type UpdateUserProfilePayload = z.infer<
+  typeof updateUserProfilePayloadSchema
 >;
 export type UserProfile = z.infer<typeof userProfileSchema>;
 export type PreferenceRecord = z.infer<typeof preferenceRecordSchema>;
