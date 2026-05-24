@@ -58,43 +58,56 @@ This file defines how design and UI/UX work reaches implementation.
 
 ## BobCart Visual Tokens
 
-Implementation source: `UI design/bobcart-ui-ux-fresh-peach.png`,
-`UI design/bobcart-ui-ux-full-onboarding.png`,
-`UI design/bobcart-ui-ux-full-core-flow.png`,
-`UI design/bobcart-ui-ux-full-support-trust.png`.
+Implementation source: `UI design/BobCart Mobile App _standalone_.html`.
+Code source of truth: `apps/mobile/src/styles/tokens.ts` and `global.ts`.
+Typeface: Plus Jakarta Sans (weights 500/600/700/800).
 
 ### Colors
 
-- `background`: `#FFFDF9`
-- `surface`: `#FFFFFF`
-- `surfaceWarm`: `#FBF3EC`
-- `peachCanvas`: `#F6DCC8`
-- `peachTint`: `#FBE8D8`
-- `orange`: `#EF8736`
-- `orangeDark`: `#D9671F`
-- `brown`: `#653B2F`
-- `brownDark`: `#201713`
-- `text`: `#211A17`
-- `textMuted`: `#8D7E76`
-- `border`: `#EED9CA`
-- `borderStrong`: `#EF8736`
-- `successGold`: `#F6C45B`
+- `bg`: `#FFFFFF`
+- `bgSoft`: `#FAF7F1`
+- `cardWarm`: `#F7F3EB`
+- `chip`: `#F2EDE3`
+- `ink` / `cocoa`: `#1F1410`
+- `inkMuted`: `#6B5C53`
+- `inkFaint`: `#A4948B`
+- `orange`: `#F18A3C`
+- `orangeDeep`: `#E07330`
+- `orangeSoft`: `#FFEEDD`
+- `green`: `#6F8C5C`
+- `greenSoft`: `#EFF4E8`
+- `line`: `#ECE5DA`
+- `lineStrong`: `#DDD3C4`
 
 ### Layout
 
-- Mobile screen background is warm white.
+- Mobile screen background is pure white; warm cream (`bgSoft`) for insets.
 - Horizontal screen padding is `24`.
-- Top bars are `44` high with back chevron, short title, and empty right spacer.
-- Main H1 uses `30` size, `800` weight, tight line height.
-- Primary CTAs are bottom-aligned, `56` high, orange fill, white bold text.
-- Dark CTAs use `brownDark` fill.
-- Cards use white or warm fill, `18` radius, `1` warm border, and sparse shadows.
-- Choice chips use pill radius; selected state uses peach tint and orange border.
-- Bottom tabs are inset pill bars with Home, Plan, Cart, Saved.
+- Top bars are `44` high; brand mark is a `32` orange square with white `B`.
+- Hero title uses `32` size, `700` weight, `-1.2` letter-spacing; accent word in `orange`.
+- Primary CTAs are `60` high, `18` radius; dark CTAs use `cocoa` fill, orange CTAs use `orange`.
+- Cards use white fill, `22` radius, `1` `line` border, soft shadow
+  (`0 1px 2px rgba(40,20,10,0.04), 0 6px 18px rgba(40,20,10,0.05)`).
+- Dark feature panel uses `cocoa` fill, `22` radius, white title + 65%-opacity body.
+- Choice chips use pill radius; selected state uses `orangeSoft` fill and `orange` border.
+- Tags use `orangeSoft` fill, `orangeDeep` text, `6` radius, `10` size.
+- Bottom nav is an inset white pill bar (`22` radius) with Home, Plan, Cart, Saved.
+
+### Font Handoff (Codex)
+
+- Screen, flow, or component: app-wide typography.
+- What Codex must implement: load Plus Jakarta Sans so `fontFamily` tokens resolve.
+  1. `npm i @expo-google-fonts/plus-jakarta-sans` in `apps/mobile` (expo-font already present).
+  2. In `app/_layout.tsx`, call `useFonts` with `PlusJakartaSans_500Medium`,
+     `_600SemiBold`, `_700Bold`, `_800ExtraBold`; hold render until `loaded`.
+- Why: `tokens.ts` already names these families; until loaded, RN falls back to the
+  system sans-serif (safe, no crash) but does not show the brand typeface.
+- States: render nothing (or splash) until fonts load; no error state needed.
+- Accessibility: respect OS Dynamic Type scaling; do not disable font scaling.
 
 ### Screen Handoff
 
-- Auth gate: bowl mark, BobCart title, short budget/store/week copy, Apple/Google/email actions, terms/privacy microcopy.
+- Auth gate: `BobCart · beta` eyebrow, hero bowl illustration, `Plan meals. Shop smarter.` hero, dark `Built for real grocery runs` panel, email OTP card (primary dark CTA), secondary Apple/Google actions, terms/privacy microcopy.
 - Onboarding: 11 setup steps, progress bar, step count, selectable cards/chips, location permission fallback to suburb/postcode.
 - Home: app/location header, large `What are we cooking this week?` headline, search, budget chips, dark generation panel, recent plan, weekly deal cards.
 - Generation: circular orange progress, checklist stages, retry/fallback state.
