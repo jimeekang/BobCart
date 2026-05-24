@@ -19,8 +19,21 @@ export {
   type ContextLayer,
 } from './domains';
 export {
+  refreshSession,
+  signInWithOtp,
+  signOut,
+  type AuthSession,
+  type OtpAuthRepository,
+  type OtpSignInCommand,
+  type OtpSignInResult,
+  type SessionRepository,
+} from './domains/auth';
+export {
   defaultOnboarding,
+  loadOnboardingPreferences,
+  saveOnboardingPreferences,
   summarizePreferences,
+  type PreferenceRepository,
   type PreferenceSummary,
 } from './domains/onboarding';
 export {

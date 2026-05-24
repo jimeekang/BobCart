@@ -1,0 +1,42 @@
+import type { OnboardingPreferences } from '@bobcart/shared';
+
+export const budgetOptions = [
+  { label: 'A$30', value: 3000 },
+  { label: 'A$50', value: 5000 },
+  { label: 'A$70', value: 7000 },
+  { label: 'A$100', value: 10000 },
+] as const;
+
+export const mealOptions = [
+  { label: '3 meals', value: 3 },
+  { label: '5 meals', value: 5 },
+  { label: '7 meals', value: 7 },
+  { label: '10 meals', value: 10 },
+] as const;
+
+export const storeOptions = [
+  { label: 'Coles', value: 'coles' },
+  { label: 'Woolworths', value: 'woolworths' },
+  { label: 'ALDI', value: 'aldi' },
+  { label: 'Asian grocer', value: 'asian_grocer' },
+] as const;
+
+export const dealOptions = [
+  { label: 'Half-price only', value: 'half_price_only' },
+  { label: 'Include specials', value: 'include_specials' },
+  { label: 'ALDI buys', value: 'aldi_special_buys' },
+  { label: 'Similar matches', value: 'similar_matches' },
+] as const;
+
+export type StoreCode = OnboardingPreferences['stores'][number];
+export type DealCode = OnboardingPreferences['dealPreferences'][number];
+
+export const toggleRequired = <TValue extends string>(
+  values: readonly TValue[],
+  value: TValue,
+) => {
+  if (!values.includes(value)) return [...values, value];
+  return values.length === 1
+    ? [...values]
+    : values.filter((item) => item !== value);
+};

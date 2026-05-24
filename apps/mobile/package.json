@@ -7,6 +7,7 @@
     "@bobcart/shared": "*",
     "@hookform/resolvers": "^5.4.0",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "^2.106.1",
     "@tanstack/react-query": "^5.100.13",
     "expo": "~56.0.3",
     "expo-constants": "~56.0.14",
@@ -23,6 +24,7 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "4.25.1",
     "react-native-svg": "15.15.4",
+    "react-native-url-polyfill": "^3.0.0",
     "react-native-web": "^0.21.2",
     "zustand": "^5.0.13"
   },

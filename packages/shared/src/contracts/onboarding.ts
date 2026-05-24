@@ -2,12 +2,14 @@ import { z } from 'zod';
 
 import { retailerCodeSchema } from '../shared-kernel/retailer-code';
 
-export const budgetOptionSchema = z.union([
-  z.literal(3000),
-  z.literal(5000),
-  z.literal(7000),
-  z.literal(10000),
-]);
+export const budgetOptionSchema = z
+  .number()
+  .int()
+  .min(3000)
+  .max(25000)
+  .refine((value) => value % 100 === 0, {
+    message: 'Budget must be stored in whole Australian dollars.',
+  });
 
 export const retailerSchema = retailerCodeSchema;
 export const householdSchema = z.enum(['solo', 'couple', 'share_house']);

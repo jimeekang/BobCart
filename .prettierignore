@@ -12,5 +12,6 @@ node_modules/
 # Human-authored planning and agent handoff documents keep manual layout.
 AGENTS.md
 CLAUDE.md
+README.md
 Harness-MD/
 Plan-MD/

@@ -17,12 +17,16 @@ export const bobCartTokens = {
   },
   layout: {
     cardRadius: 18,
+    chipRadius: 18,
     ctaHeight: 56,
+    inputRadius: 18,
     screenPadding: 24,
     topBarHeight: 44,
   },
   typography: {
+    bodySize: 14,
     h1Size: 30,
     h1Weight: '800',
+    labelSize: 13,
   },
 } as const;

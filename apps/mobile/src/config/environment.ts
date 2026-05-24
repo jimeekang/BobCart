@@ -1,5 +1,6 @@
 export const mobilePublicEnvironmentKeys = [
   'EXPO_PUBLIC_SUPABASE_URL',
+  'EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY',
   'EXPO_PUBLIC_SUPABASE_ANON_KEY',
 ] as const;
 
@@ -20,4 +21,19 @@ export function createMobilePublicEnvironment(
         Boolean(entry[1]),
       ),
   );
+}
+
+export type SupabasePublicConfig = {
+  key: string;
+  url: string;
+};
+
+export function resolveSupabasePublicConfig(
+  environment: MobilePublicEnvironment,
+): SupabasePublicConfig | null {
+  const url = environment.EXPO_PUBLIC_SUPABASE_URL;
+  const key =
+    environment.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    environment.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+  return url && key ? { key, url } : null;
 }
