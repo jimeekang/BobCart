@@ -115,12 +115,18 @@ export function AuthGateScreen() {
         </View>
 
         <View style={globalStyles.stack}>
-          <Pressable disabled style={[globalStyles.ctaSecondary, styles.social]}>
+          <Pressable
+            disabled
+            style={[globalStyles.ctaSecondary, styles.social]}
+          >
             <Text style={globalStyles.ctaSecondaryText}>
               Continue with Apple
             </Text>
           </Pressable>
-          <Pressable disabled style={[globalStyles.ctaSecondary, styles.social]}>
+          <Pressable
+            disabled
+            style={[globalStyles.ctaSecondary, styles.social]}
+          >
             <Text style={globalStyles.ctaSecondaryText}>
               Continue with Google
             </Text>
