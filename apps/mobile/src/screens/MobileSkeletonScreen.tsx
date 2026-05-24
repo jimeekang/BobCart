@@ -2,14 +2,14 @@ import { Text, View } from 'react-native';
 
 import { AuthGateScreen } from '../features/auth/AuthGateScreen';
 import { AuthProvider, useAuth } from '../features/auth/AuthProvider';
-import { PreferenceScreen } from '../features/onboarding/PreferenceScreen';
 import { globalStyles } from '../styles/global';
+import { MainAppScreen } from './MainAppScreen';
 
 function AuthenticatedContent() {
   const { status } = useAuth();
 
   if (status === 'signedIn') {
-    return <PreferenceScreen />;
+    return <MainAppScreen />;
   }
 
   if (status === 'loading') {
