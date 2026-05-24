@@ -10,7 +10,7 @@ describe('onboarding preferences', () => {
       locationPermission: 'denied',
     });
 
-    expect(summary.location).toBe('Sydney 2000');
+    expect(summary.location).toBe('Sydney, New South Wales, Australia, 2000');
     expect(summary.warning).toContain('postcode');
   });
 

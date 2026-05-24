@@ -1,23 +1,21 @@
 import {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
   type ReactNode,
 } from 'react';
-import * as Linking from 'expo-linking';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
   refreshSession as refreshSessionUseCase,
-  signInWithOtp as signInWithOtpUseCase,
+  signInWithPassword as signInWithPasswordUseCase,
+  signUpWithEmailPassword as signUpWithEmailPasswordUseCase,
   signOut as signOutUseCase,
   type AuthSession,
 } from '@bobcart/core';
 import { supabase } from '../../config/supabase';
 import { AuthContext, type AuthMode, type AuthStatus } from './auth-context';
-import { authCallbackPath } from './routes';
 import {
   LocalTestAuthRepository,
   localTestAuthEnabled,
@@ -25,7 +23,6 @@ import {
 } from './local-test-auth-repository';
 import { SupabaseAuthRepository } from './supabase-auth-repository';
 import { toAuthSession } from './supabase-session';
-import { useSupabaseAuthLinking } from './useSupabaseAuthLinking';
 
 const repository = supabase ? new SupabaseAuthRepository(supabase.auth) : null;
 const localRepository = new LocalTestAuthRepository(AsyncStorage);
@@ -36,10 +33,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>('loading');
   const [error, setError] = useState<string | null>(null);
   const authModeRef = useRef<AuthMode | null>(null);
-
-  useEffect(() => {
-    authModeRef.current = authMode;
-  }, [authMode]);
 
   const commitAuthMode = useCallback((nextMode: AuthMode | null) => {
     authModeRef.current = nextMode;
@@ -75,8 +68,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setStatus(result.value ? 'signedIn' : 'signedOut');
   }, [commitAuthMode]);
 
-  const signInWithOtp = useCallback(
-    async (email: string) => {
+  const signInWithPassword = useCallback(
+    async (email: string, password: string) => {
       if (!repository) {
         setStatus('error');
         setError('Supabase public environment is not configured.');
@@ -85,19 +78,52 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setStatus('loading');
       await localRepository.signOut();
       commitAuthMode(null);
-      const result = await signInWithOtpUseCase(repository, {
+      const result = await signInWithPasswordUseCase(repository, {
         email,
-        redirectTo: Linking.createURL(authCallbackPath),
+        password,
       });
       if (!result.ok) {
         setStatus('error');
         setError(result.error.message);
         return;
       }
-      setStatus('otpSent');
+      commitAuthMode('supabase');
       setError(null);
+      setSession(result.value);
+      setStatus('signedIn');
     },
     [commitAuthMode],
+  );
+
+  const signUpWithEmailPassword = useCallback(
+    async (email: string, password: string) => {
+      if (!repository) {
+        setStatus('error');
+        setError('Supabase public environment is not configured.');
+        return;
+      }
+      setStatus('loading');
+      await localRepository.signOut();
+      commitAuthMode(null);
+      const result = await signUpWithEmailPasswordUseCase(repository, {
+        email,
+        password,
+      });
+      if (!result.ok) {
+        setStatus('error');
+        setError(result.error.message);
+        return;
+      }
+      setError(null);
+      await refreshSession();
+      if (result.value.needsEmailConfirmation) {
+        setStatus('confirmationRequired');
+        return;
+      }
+      setStatus('signedUp');
+      setTimeout(() => setStatus('signedIn'), 1200);
+    },
+    [commitAuthMode, refreshSession],
   );
 
   const signInWithTestCredentials = useCallback(
@@ -150,47 +176,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => subscription?.unsubscribe();
   }, [commitAuthMode]);
 
-  const completeSupabaseLink = useCallback(async () => {
-    await localRepository.signOut();
-    commitAuthMode(null);
-    await refreshSession();
-  }, [commitAuthMode, refreshSession]);
-
-  const failSupabaseLink = useCallback((nextError: string) => {
-    setStatus('error');
-    setError(nextError);
-  }, []);
-
-  useSupabaseAuthLinking(
-    supabase?.auth ?? null,
-    completeSupabaseLink,
-    failSupabaseLink,
-  );
-
-  const value = useMemo(
-    () => ({
-      authMode,
-      error,
-      localTestAuthEnabled,
-      localTestCredentials,
-      refreshSession,
-      session,
-      signInWithOtp,
-      signInWithTestCredentials,
-      signOut,
-      status,
-    }),
-    [
-      authMode,
-      error,
-      refreshSession,
-      session,
-      signInWithOtp,
-      signInWithTestCredentials,
-      signOut,
-      status,
-    ],
-  );
+  const value = {
+    authMode,
+    error,
+    localTestAuthEnabled,
+    localTestCredentials,
+    refreshSession,
+    session,
+    signInWithPassword,
+    signInWithTestCredentials,
+    signUpWithEmailPassword,
+    signOut,
+    status,
+  };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

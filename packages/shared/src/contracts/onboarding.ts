@@ -70,6 +70,8 @@ export const onboardingPreferencesSchema = z.object({
   locationPermission: permissionSchema,
   suburb: z.string().min(1),
   postcode: z.string().regex(/^\d{4}$/),
+  locationState: z.string().min(1).default('New South Wales'),
+  locationCountry: z.string().min(1).default('Australia'),
   dealPreferences: z.array(dealPreferenceSchema).min(1),
 });
 

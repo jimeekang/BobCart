@@ -14,6 +14,12 @@ export const mealOptions = [
   { label: '10 meals', value: 10 },
 ] as const;
 
+export const householdOptions = [
+  { label: 'Solo', value: 'solo' },
+  { label: 'Couple', value: 'couple' },
+  { label: 'Share house', value: 'share_house' },
+] as const;
+
 export const storeOptions = [
   { label: 'Coles', value: 'coles' },
   { label: 'Woolworths', value: 'woolworths' },
@@ -30,6 +36,7 @@ export const dealOptions = [
 
 export type StoreCode = OnboardingPreferences['stores'][number];
 export type DealCode = OnboardingPreferences['dealPreferences'][number];
+export type HouseholdCode = OnboardingPreferences['household'];
 
 export const toggleRequired = <TValue extends string>(
   values: readonly TValue[],

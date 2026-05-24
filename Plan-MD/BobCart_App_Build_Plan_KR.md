@@ -361,7 +361,7 @@ import { RevenueCatBillingGateway } from '@bobcart/mobile/domains/billing/infras
 
 ```text
 auth/domain: UserAccount, SessionStatus, AuthError
-auth/application: signInWithOtp, signOut, refreshSession, deleteAccount
+auth/application: signInWithPassword, signUpWithEmailPassword, signOut, refreshSession, deleteAccount
 auth/ports: AuthProvider, ProfileRepository
 auth/infrastructure: SupabaseAuthProvider
 auth/presentation: LoginScreen, useSession, AuthGate
@@ -1263,8 +1263,10 @@ RevenueCat을 쓰는 이유:
 - `profiles`, `user_preferences` 테이블 생성
 - RLS policy 작성
 - Supabase Auth 연결
-- email magic link 또는 OTP 로그인
-- `auth` context 구현: `AuthProvider`, `ProfileRepository`, `signInWithOtp`, `signOut`, `refreshSession`
+- 현재 개발 단계: email + password 회원가입/로그인
+- 추후 보안 단계: 회원가입 후 send code email 확인 화면 연결
+- 기존 OTP/magic-link deep link 로그인은 모바일 redirect 안정화 이후 재검토
+- `auth` context 구현: `AuthProvider`, `ProfileRepository`, `signInWithPassword`, `signUpWithEmailPassword`, `signOut`, `refreshSession`
 - `onboarding` context 구현: preference value object, save/load use case
 - Apple/Google login 준비
 - preference form 저장/불러오기

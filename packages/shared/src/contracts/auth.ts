@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { onboardingPreferencesSchema, retailerSchema } from './onboarding';
 
 const uuidSchema = z.string().uuid();
-const isoDateTimeSchema = z.string().datetime();
+const isoDateTimeSchema = z.string().datetime({ offset: true });
 
 export const userProfileSchema = z.object({
   id: uuidSchema,

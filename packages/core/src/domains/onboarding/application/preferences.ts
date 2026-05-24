@@ -20,6 +20,8 @@ export const defaultOnboarding: OnboardingPreferences = {
   locationPermission: 'unknown',
   suburb: 'Sydney',
   postcode: '2000',
+  locationState: 'New South Wales',
+  locationCountry: 'Australia',
   dealPreferences: ['half_price_only', 'include_specials', 'similar_matches'],
 };
 
@@ -38,7 +40,12 @@ export function summarizePreferences(
   input: OnboardingPreferences,
 ): PreferenceSummary {
   const preferences = onboardingPreferencesSchema.parse(input);
-  const location = `${preferences.suburb} ${preferences.postcode}`;
+  const location = [
+    preferences.suburb,
+    preferences.locationState,
+    preferences.locationCountry,
+    preferences.postcode,
+  ].join(', ');
   const warning =
     preferences.locationPermission === 'denied'
       ? 'Using postcode fallback for deal regions.'

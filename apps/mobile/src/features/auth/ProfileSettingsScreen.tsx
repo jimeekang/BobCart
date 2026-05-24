@@ -8,8 +8,13 @@ import { ChevronLeft, LogOut, Save } from 'lucide-react-native';
 import { refreshProfile, updateProfile, type UserProfile } from '@bobcart/core';
 import { profileSettingsCopy } from '../../screens/profile-settings-content';
 import { bobCartTokens as tokens, globalStyles } from '../../styles/global';
+import { supabase } from '../../config/supabase';
 import { useAuth } from './AuthProvider';
 import { LocalProfileRepository } from './local-profile-repository';
+import {
+  SupabaseProfileRepository,
+  type SupabaseProfileClient,
+} from './supabase-profile-repository';
 
 type ProfileStatus = 'error' | 'loading' | 'ready' | 'saved' | 'saving';
 
@@ -20,8 +25,13 @@ export function ProfileSettingsScreen({ onBack }: { onBack: () => void }) {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [status, setStatus] = useState<ProfileStatus>('loading');
   const repository = useMemo(
-    () => new LocalProfileRepository(AsyncStorage),
-    [],
+    () =>
+      authMode === 'localTest' || !supabase
+        ? new LocalProfileRepository(AsyncStorage)
+        : new SupabaseProfileRepository(
+            supabase as unknown as SupabaseProfileClient,
+          ),
+    [authMode],
   );
 
   const load = useCallback(async () => {
@@ -33,7 +43,7 @@ export function ProfileSettingsScreen({ onBack }: { onBack: () => void }) {
       return;
     }
     if (!result.value) {
-      setError('Profile is available for local test login only right now.');
+      setError('Profile was not found for this signed-in user.');
       setStatus('error');
       return;
     }
@@ -91,7 +101,9 @@ export function ProfileSettingsScreen({ onBack }: { onBack: () => void }) {
           </Text>
           <Text style={globalStyles.h1}>Account profile</Text>
           <Text style={globalStyles.body}>
-            {profileSettingsCopy.localModeNote}
+            {authMode === 'localTest'
+              ? profileSettingsCopy.localModeNote
+              : profileSettingsCopy.supabaseModeNote}
           </Text>
           <Text style={globalStyles.caption}>
             {profileSettingsCopy.futureModeNote}

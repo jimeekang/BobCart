@@ -69,6 +69,18 @@ describe('auth and preference contracts', () => {
     });
   });
 
+  it('accepts Supabase timestamptz offsets on profile records', () => {
+    const parsed = userProfileSchema.parse({
+      id: userId,
+      email: 'shopper@example.com',
+      displayName: 'Sydney shopper',
+      createdAt: '2026-05-24T05:18:35.830336+00:00',
+      updatedAt: '2026-05-24T05:18:56.786879+00:00',
+    });
+
+    expect(parsed.updatedAt).toContain('+00:00');
+  });
+
   it('stores selected retailer region preferences separately', () => {
     const parsed = userStorePreferenceSchema.parse({
       userId,

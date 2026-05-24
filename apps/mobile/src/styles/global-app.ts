@@ -11,6 +11,15 @@ export const appStyles = StyleSheet.create({
     paddingHorizontal: space.screenX,
     paddingTop: 14,
   },
+  actionBar: {
+    backgroundColor: colors.bg,
+    borderTopColor: colors.line,
+    borderTopWidth: 1,
+    gap: 10,
+    paddingBottom: 12,
+    paddingHorizontal: space.screenX,
+    paddingTop: 12,
+  },
   brandRow: {
     alignItems: 'center',
     flexDirection: 'row',

@@ -3,8 +3,13 @@ import { ArrowRight, Search, SlidersHorizontal } from 'lucide-react-native';
 
 import { bobCartTokens as tokens, globalStyles } from '../styles/global';
 import { mainHomeSections } from './main-app-content';
+import type { MainPreferenceSummary } from './main-preference-summary';
 
-export function HomeTabContent() {
+export function HomeTabContent({
+  preferenceSummary,
+}: {
+  readonly preferenceSummary: MainPreferenceSummary;
+}) {
   return (
     <>
       <Text style={globalStyles.hero}>{mainHomeSections.heroTitle}</Text>
@@ -14,7 +19,7 @@ export function HomeTabContent() {
         <SlidersHorizontal color={tokens.colors.ink} size={18} />
       </View>
       <View style={globalStyles.rowWrap}>
-        {mainHomeSections.budgetChips.map((chip, index) => (
+        {preferenceSummary.filterChips.map((chip, index) => (
           <View
             key={chip}
             style={[globalStyles.chip, index === 0 && globalStyles.darkChip]}
@@ -47,7 +52,7 @@ export function HomeTabContent() {
             {mainHomeSections.recentPlan.title}
           </Text>
           <Text style={globalStyles.body}>
-            {mainHomeSections.recentPlan.subtitle}
+            {preferenceSummary.recentPlanSubtitle}
           </Text>
         </View>
         <Text style={globalStyles.rowPrice}>

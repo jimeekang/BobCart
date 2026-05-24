@@ -1,6 +1,9 @@
 import { DomainError, Result, type ResultShape } from '@bobcart/shared';
 import type {
   AuthSession,
+  EmailPasswordAuthRepository,
+  EmailPasswordCommand,
+  EmailPasswordSignUpResult,
   OtpAuthRepository,
   OtpSignInCommand,
   OtpSignInResult,
@@ -16,6 +19,10 @@ type SupabaseSessionLike = {
   };
 };
 
+type SupabaseAuthResponseLike = {
+  session: SupabaseSessionLike | null;
+};
+
 export type SupabaseAuthPort = {
   getSession(): Promise<{
     data: { session: SupabaseSessionLike | null };
@@ -25,6 +32,14 @@ export type SupabaseAuthPort = {
     email: string;
     options?: { emailRedirectTo?: string };
   }): Promise<{ error: AuthError | null }>;
+  signInWithPassword(command: EmailPasswordCommand): Promise<{
+    data: SupabaseAuthResponseLike;
+    error: AuthError | null;
+  }>;
+  signUp(command: EmailPasswordCommand): Promise<{
+    data: SupabaseAuthResponseLike;
+    error: AuthError | null;
+  }>;
   signOut(): Promise<{ error: AuthError | null }>;
 };
 
@@ -32,9 +47,37 @@ const toDomainError = (code: string, error: AuthError) =>
   new DomainError(code, error.message);
 
 export class SupabaseAuthRepository
-  implements OtpAuthRepository, SessionRepository
+  implements EmailPasswordAuthRepository, OtpAuthRepository, SessionRepository
 {
   constructor(private readonly auth: SupabaseAuthPort) {}
+
+  async signInWithPassword(
+    command: EmailPasswordCommand,
+  ): Promise<ResultShape<AuthSession>> {
+    const { data, error } = await this.auth.signInWithPassword(command);
+    if (error) {
+      return Result.err(toDomainError('password_sign_in_failed', error));
+    }
+    if (!data.session) {
+      return Result.err(
+        new DomainError('session_missing', 'Auth session is missing.'),
+      );
+    }
+    return Result.ok({
+      email: data.session.user.email ?? null,
+      userId: data.session.user.id,
+    });
+  }
+
+  async signUpWithEmailPassword(
+    command: EmailPasswordCommand,
+  ): Promise<ResultShape<EmailPasswordSignUpResult>> {
+    const { data, error } = await this.auth.signUp(command);
+    if (error) {
+      return Result.err(toDomainError('password_sign_up_failed', error));
+    }
+    return Result.ok({ needsEmailConfirmation: !data.session });
+  }
 
   async signInWithOtp(
     command: OtpSignInCommand,

@@ -4,10 +4,11 @@ import type { AuthSession } from '@bobcart/core';
 import { localTestCredentials } from './local-test-auth-repository';
 
 export type AuthStatus =
+  | 'confirmationRequired'
   | 'error'
   | 'loading'
-  | 'otpSent'
   | 'signedIn'
+  | 'signedUp'
   | 'signedOut';
 
 export type AuthMode = 'localTest' | 'supabase';
@@ -19,8 +20,9 @@ export type AuthContextValue = {
   localTestCredentials: typeof localTestCredentials;
   refreshSession(): Promise<void>;
   session: AuthSession | null;
-  signInWithOtp(email: string): Promise<void>;
+  signInWithPassword(email: string, password: string): Promise<void>;
   signInWithTestCredentials(email: string, password: string): Promise<void>;
+  signUpWithEmailPassword(email: string, password: string): Promise<void>;
   signOut(): Promise<void>;
   status: AuthStatus;
 };

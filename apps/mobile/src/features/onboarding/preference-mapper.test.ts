@@ -18,7 +18,9 @@ describe('preference mapper', () => {
 
     expect(record).toMatchObject({
       budget_cents: 6500,
+      location_country: 'Australia',
       location_permission: 'denied',
+      location_state: 'New South Wales',
       user_id: userId,
     });
   });
@@ -33,6 +35,8 @@ describe('preference mapper', () => {
       kitchen_setups: ['one_pan'],
       location_mode: 'postcode',
       location_permission: 'unknown',
+      location_country: 'Australia',
+      location_state: 'New South Wales',
       meals_count: 5,
       postcode: '2000',
       stores: ['coles'],
@@ -42,5 +46,6 @@ describe('preference mapper', () => {
 
     expect(preferences.stores).toEqual(['coles']);
     expect(preferences.postcode).toBe('2000');
+    expect(preferences.locationState).toBe('New South Wales');
   });
 });

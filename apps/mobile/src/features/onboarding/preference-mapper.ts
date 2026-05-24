@@ -10,6 +10,8 @@ export type PreferenceRecordRow = {
   kitchen_setups: string[];
   location_mode: string;
   location_permission: string;
+  location_country: string;
+  location_state: string;
   meals_count: number;
   postcode: string;
   stores: string[];
@@ -30,6 +32,8 @@ export function mapPreferencesToRecord(
     kitchen_setups: [...preferences.kitchenSetups],
     location_mode: preferences.locationMode,
     location_permission: preferences.locationPermission,
+    location_country: preferences.locationCountry,
+    location_state: preferences.locationState,
     meals_count: preferences.mealsCount,
     postcode: preferences.postcode,
     stores: [...preferences.stores],
@@ -50,6 +54,8 @@ export function mapPreferenceRecordToPreferences(
     kitchenSetups: record.kitchen_setups,
     locationMode: record.location_mode,
     locationPermission: record.location_permission,
+    locationCountry: record.location_country,
+    locationState: record.location_state,
     mealsCount: record.meals_count,
     postcode: record.postcode,
     stores: record.stores,

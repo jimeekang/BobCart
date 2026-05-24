@@ -5,7 +5,9 @@ import {
   loadOnboardingPreferences,
   refreshSession,
   saveOnboardingPreferences,
+  signInWithPassword,
   signInWithOtp,
+  signUpWithEmailPassword,
   signOut,
 } from '../index';
 
@@ -26,6 +28,38 @@ describe('auth and onboarding persistence use cases', () => {
 
     expect(result.ok).toBe(true);
     expect(sent).toEqual(['shopper@example.com']);
+  });
+
+  it('normalizes email before email and password sign in', async () => {
+    const sent: string[] = [];
+    const result = await signInWithPassword(
+      {
+        signInWithPassword: async ({ email }) => {
+          sent.push(email);
+          return { ok: true, value: { email, userId } };
+        },
+      },
+      { email: ' Shopper@Example.COM ', password: 'BobCart123!' },
+    );
+
+    expect(result.ok).toBe(true);
+    expect(sent).toEqual(['shopper@example.com']);
+  });
+
+  it('rejects short passwords before email sign up reaches the repository', async () => {
+    let called = false;
+    const result = await signUpWithEmailPassword(
+      {
+        signUpWithEmailPassword: async () => {
+          called = true;
+          return { ok: true, value: { needsEmailConfirmation: false } };
+        },
+      },
+      { email: 'shopper@example.com', password: 'short' },
+    );
+
+    expect(result.ok).toBe(false);
+    expect(called).toBe(false);
   });
 
   it('loads and saves user-owned onboarding preferences', async () => {

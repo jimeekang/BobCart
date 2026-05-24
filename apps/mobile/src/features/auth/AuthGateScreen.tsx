@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 
 import { globalStyles } from '../../styles/global';
 import { AuthBowlIllustration } from './AuthBowlIllustration';
-import { EmailOtpSignInCard } from './EmailOtpSignInCard';
+import { EmailPasswordAuthCard } from './EmailPasswordAuthCard';
 import { TestCredentialsSignInCard } from './TestCredentialsSignInCard';
 import { useAuth } from './AuthProvider';
 
@@ -46,7 +46,7 @@ export function AuthGateScreen() {
           </Text>
         </View>
 
-        <EmailOtpSignInCard />
+        <EmailPasswordAuthCard />
         <TestCredentialsSignInCard />
         {error ? <Text style={globalStyles.error}>{error}</Text> : null}
 

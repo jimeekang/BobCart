@@ -14,10 +14,13 @@ export const foundationStyles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    flex: 1,
+    flexGrow: 1,
     gap: 16,
     paddingHorizontal: space.screenX,
     paddingVertical: 24,
+  },
+  scroll: {
+    flex: 1,
   },
   stack: {
     gap: space.gap,
@@ -103,6 +106,12 @@ export const foundationStyles = StyleSheet.create({
   },
   error: {
     color: colors.orangeDeep,
+    fontFamily: type.family700,
+    fontSize: type.small,
+    fontWeight: '700',
+  },
+  success: {
+    color: colors.green,
     fontFamily: type.family700,
     fontSize: type.small,
     fontWeight: '700',

@@ -28,6 +28,10 @@ create table if not exists public.user_preferences (
   ),
   suburb text not null check (length(trim(suburb)) > 0),
   postcode text not null check (postcode ~ '^[0-9]{4}$'),
+  location_state text not null default 'New South Wales'
+    check (length(trim(location_state)) > 0),
+  location_country text not null default 'Australia'
+    check (length(trim(location_country)) > 0),
   deal_preferences text[] not null check (array_length(deal_preferences, 1) >= 1),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
