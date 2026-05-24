@@ -11,7 +11,7 @@ describe('SupabaseAuthRepository', () => {
         return { error: null };
       },
       signOut: async () => ({ error: null }),
-      refreshSession: async () => ({ data: { session: null }, error: null }),
+      getSession: async () => ({ data: { session: null }, error: null }),
     });
 
     const result = await repository.signInWithOtp({
@@ -26,7 +26,7 @@ describe('SupabaseAuthRepository', () => {
     const repository = new SupabaseAuthRepository({
       signInWithOtp: async () => ({ error: null }),
       signOut: async () => ({ error: null }),
-      refreshSession: async () => ({
+      getSession: async () => ({
         data: {
           session: {
             user: {
@@ -42,5 +42,17 @@ describe('SupabaseAuthRepository', () => {
     const result = await repository.refreshSession();
 
     expect(result.ok && result.value?.email).toBe('shopper@example.com');
+  });
+
+  it('returns null instead of an error when no stored session exists', async () => {
+    const repository = new SupabaseAuthRepository({
+      signInWithOtp: async () => ({ error: null }),
+      signOut: async () => ({ error: null }),
+      getSession: async () => ({ data: { session: null }, error: null }),
+    });
+
+    const result = await repository.refreshSession();
+
+    expect(result).toEqual({ ok: true, value: null });
   });
 });

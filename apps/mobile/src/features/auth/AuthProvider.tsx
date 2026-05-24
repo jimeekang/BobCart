@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import * as Linking from 'expo-linking';
 
 import {
   refreshSession as refreshSessionUseCase,
@@ -15,6 +16,8 @@ import {
   type AuthSession,
 } from '@bobcart/core';
 import { supabase } from '../../config/supabase';
+import { handleSupabaseAuthUrl } from './auth-callback';
+import { authCallbackPath } from './routes';
 import { SupabaseAuthRepository } from './supabase-auth-repository';
 
 type AuthStatus = 'error' | 'loading' | 'otpSent' | 'signedIn' | 'signedOut';
@@ -67,7 +70,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     setStatus('loading');
-    const result = await signInWithOtpUseCase(repository, { email });
+    const result = await signInWithOtpUseCase(repository, {
+      email,
+      redirectTo: Linking.createURL(authCallbackPath),
+    });
     if (!result.ok) {
       setStatus('error');
       setError(result.error.message);
@@ -101,6 +107,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }).data.subscription;
     return () => subscription?.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (!supabase) return;
+    const authClient = supabase.auth;
+
+    let mounted = true;
+    const completeAuthUrl = async (url: string | null) => {
+      if (!url) return;
+
+      const result = await handleSupabaseAuthUrl(authClient, url);
+      if (!mounted || !result.handled) return;
+
+      if (!result.ok) {
+        setStatus('error');
+        setError(result.error);
+        return;
+      }
+
+      await refreshSession();
+    };
+
+    void Linking.getInitialURL().then(completeAuthUrl);
+    const subscription = Linking.addEventListener('url', ({ url }) => {
+      void completeAuthUrl(url);
+    });
+
+    return () => {
+      mounted = false;
+      subscription.remove();
+    };
+  }, [refreshSession]);
 
   const value = useMemo(
     () => ({ error, refreshSession, session, signInWithOtp, signOut, status }),

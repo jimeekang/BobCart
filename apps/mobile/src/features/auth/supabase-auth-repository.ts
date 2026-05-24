@@ -17,7 +17,7 @@ type SupabaseSessionLike = {
 };
 
 export type SupabaseAuthPort = {
-  refreshSession(): Promise<{
+  getSession(): Promise<{
     data: { session: SupabaseSessionLike | null };
     error: AuthError | null;
   }>;
@@ -52,7 +52,7 @@ export class SupabaseAuthRepository
   }
 
   async refreshSession(): Promise<ResultShape<AuthSession | null>> {
-    const { data, error } = await this.auth.refreshSession();
+    const { data, error } = await this.auth.getSession();
     if (error) {
       return Result.err(toDomainError('session_refresh_failed', error));
     }

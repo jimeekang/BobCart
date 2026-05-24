@@ -7,6 +7,7 @@ final data/
 node_modules/
 **/node_modules/
 **/.expo/
+**/expo-env.d.ts
 **/package-lock.json
 
 # Human-authored planning and agent handoff documents keep manual layout.
