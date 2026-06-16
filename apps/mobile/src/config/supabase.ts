@@ -57,6 +57,7 @@ export const supabase = supabasePublicConfig
       return {
         auth,
         from: rest.from.bind(rest),
+        rpc: rest.rpc.bind(rest),
       };
     })()
   : null;

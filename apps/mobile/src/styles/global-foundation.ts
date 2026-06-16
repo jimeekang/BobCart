@@ -61,10 +61,10 @@ export const foundationStyles = StyleSheet.create({
   hero: {
     color: colors.ink,
     fontFamily: type.family700,
-    fontSize: type.h1,
+    fontSize: type.hero,
     fontWeight: '700',
-    letterSpacing: type.h1Tracking,
-    lineHeight: 38,
+    letterSpacing: type.heroTracking,
+    lineHeight: 36,
   },
   heroAccent: {
     color: colors.orange,

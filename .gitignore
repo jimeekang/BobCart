@@ -2,6 +2,8 @@
 # Keep planning docs, local secrets, generated output, and large binaries out of Git.
 
 docs/
+.codex-audit/
+superpowers/
 
 # Local environment and secret files
 .env

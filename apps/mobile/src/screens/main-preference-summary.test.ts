@@ -24,4 +24,11 @@ describe('getMainPreferenceSummary', () => {
       '7 dinners, 2 stores, postcode fallback',
     );
   });
+
+  it('localizes meal and location mode summary for Korean', () => {
+    const summary = getMainPreferenceSummary(defaultOnboarding, 'ko');
+
+    expect(summary.filterChips[1]).toBe('5끼');
+    expect(summary.recentPlanSubtitle).toContain('우편번호 기준');
+  });
 });

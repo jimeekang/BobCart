@@ -17,4 +17,11 @@ describe('getPreferenceSaveMessage', () => {
     expect(getPreferenceSaveButtonLabel(false)).toBe('Save preferences');
     expect(getPreferenceSaveButtonLabel(true)).toBe('Saving preferences');
   });
+
+  it('localizes Korean save feedback', () => {
+    expect(getPreferenceSaveMessage(true, 'saved', 'ko')).toBe(
+      '설정이 저장되었습니다.',
+    );
+    expect(getPreferenceSaveButtonLabel(false, 'ko')).toBe('설정 저장');
+  });
 });

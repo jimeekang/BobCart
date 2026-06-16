@@ -8,6 +8,7 @@ import type { WeeklyPlan } from '../../meal-planning/application/build-weekly-pl
 export type ShoppingListItem = {
   id: string;
   name: string;
+  nameKo: string;
   quantity: string;
   category: IngredientCategory;
   store: RetailerCode;

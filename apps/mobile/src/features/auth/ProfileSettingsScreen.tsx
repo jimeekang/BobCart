@@ -3,10 +3,16 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ChevronLeft, LogOut, Save } from 'lucide-react-native';
+import { LogOut, Save } from 'lucide-react-native';
 
-import { refreshProfile, updateProfile, type UserProfile } from '@bobcart/core';
-import { profileSettingsCopy } from '../../screens/profile-settings-content';
+import {
+  refreshProfile,
+  updateProfile,
+  type AppLanguage,
+  type UserProfile,
+} from '@bobcart/core';
+import { SubscreenHeader } from '../../components/SubscreenHeader';
+import { getProfileSettingsCopy } from '../../screens/profile-settings-content';
 import { bobCartTokens as tokens, globalStyles } from '../../styles/global';
 import { supabase } from '../../config/supabase';
 import { useAuth } from './AuthProvider';
@@ -18,8 +24,15 @@ import {
 
 type ProfileStatus = 'error' | 'loading' | 'ready' | 'saved' | 'saving';
 
-export function ProfileSettingsScreen({ onBack }: { onBack: () => void }) {
+export function ProfileSettingsScreen({
+  language = 'en',
+  onBack,
+}: {
+  language?: AppLanguage;
+  onBack: () => void;
+}) {
   const { authMode, session, signOut } = useAuth();
+  const copy = getProfileSettingsCopy(language);
   const [displayName, setDisplayName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -76,20 +89,18 @@ export function ProfileSettingsScreen({ onBack }: { onBack: () => void }) {
   return (
     <SafeAreaView style={globalStyles.safe}>
       <StatusBar style="dark" />
-      <View style={globalStyles.topBar}>
-        <Pressable onPress={onBack} style={globalStyles.iconButton}>
-          <ChevronLeft color={tokens.colors.ink} size={18} />
-        </Pressable>
-        <Text style={globalStyles.topBarTitle}>
-          {profileSettingsCopy.title}
-        </Text>
-        <Pressable
-          onPress={() => void signOut()}
-          style={globalStyles.iconButton}
-        >
-          <LogOut color={tokens.colors.ink} size={18} />
-        </Pressable>
-      </View>
+      <SubscreenHeader
+        onBack={onBack}
+        rightAction={
+          <Pressable
+            onPress={() => void signOut()}
+            style={globalStyles.iconButton}
+          >
+            <LogOut color={tokens.colors.ink} size={18} />
+          </Pressable>
+        }
+        title={copy.title}
+      />
       <ScrollView
         contentContainerStyle={globalStyles.appScroll}
         keyboardShouldPersistTaps="handled"
@@ -99,48 +110,46 @@ export function ProfileSettingsScreen({ onBack }: { onBack: () => void }) {
           <Text style={globalStyles.tag}>
             {authMode === 'localTest' ? 'LOCAL TEST' : 'SUPABASE'}
           </Text>
-          <Text style={globalStyles.h1}>Account profile</Text>
+          <Text style={globalStyles.h1}>{copy.profileTitle}</Text>
           <Text style={globalStyles.body}>
             {authMode === 'localTest'
-              ? profileSettingsCopy.localModeNote
-              : profileSettingsCopy.supabaseModeNote}
+              ? copy.localModeNote
+              : copy.supabaseModeNote}
           </Text>
-          <Text style={globalStyles.caption}>
-            {profileSettingsCopy.futureModeNote}
-          </Text>
+          <Text style={globalStyles.caption}>{copy.futureModeNote}</Text>
         </View>
         <View style={[globalStyles.card, globalStyles.stack]}>
-          <Text style={globalStyles.label}>Display name</Text>
+          <Text style={globalStyles.label}>{copy.displayName}</Text>
           <TextInput
             editable={status !== 'loading' && !saving}
             onChangeText={setDisplayName}
-            placeholder="Display name"
+            placeholder={copy.displayName}
             style={globalStyles.field}
             value={displayName}
           />
-          <Text style={globalStyles.label}>Email</Text>
+          <Text style={globalStyles.label}>{copy.email}</Text>
           <Text style={globalStyles.body}>
             {profile?.email ?? session?.email}
           </Text>
-          <Text style={globalStyles.label}>User id</Text>
+          <Text style={globalStyles.label}>{copy.userId}</Text>
           <Text style={globalStyles.caption}>{session?.userId}</Text>
         </View>
         {error ? <Text style={globalStyles.error}>{error}</Text> : null}
         {status === 'saved' ? (
-          <Text style={globalStyles.body}>Profile saved on this device.</Text>
+          <Text style={globalStyles.body}>{copy.saved}</Text>
         ) : null}
         {status === 'error' ? (
           <Pressable
             onPress={() => void load()}
             style={globalStyles.ctaSecondary}
           >
-            <Text style={globalStyles.ctaSecondaryText}>Retry</Text>
+            <Text style={globalStyles.ctaSecondaryText}>{copy.retry}</Text>
           </Pressable>
         ) : null}
         <Pressable onPress={() => void save()} style={globalStyles.cta}>
           <Save color={tokens.colors.onDark} size={18} />
           <Text style={globalStyles.ctaText}>
-            {saving ? 'Saving profile' : 'Save profile'}
+            {saving ? copy.saving : copy.saveProfile}
           </Text>
         </Pressable>
       </ScrollView>

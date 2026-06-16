@@ -48,9 +48,22 @@ export {
 } from './domains/onboarding';
 export {
   buildWeeklyPlan,
+  localizeDeal,
+  localizeRecipe,
   visibleRestrictionLabels,
+  type AppLanguage,
   type WeeklyPlan,
 } from './domains/meal-planning';
+export {
+  compareSaleProducts,
+  createMockSaleProductApi,
+  rankDealMatches,
+  type DealMatchOptions,
+  type SaleComparison,
+  type SaleComparisonInput,
+  type SaleProductApi,
+  type WeeklyDealQuery,
+} from './domains/deals';
 export {
   applyPriceEdit,
   buildShoppingList,
@@ -63,4 +76,4 @@ export {
   cheaperSubstitutes,
   type SubstituteOption,
 } from './domains/substitution';
-export { recipeSeed } from '@bobcart/shared';
+export { recipeSeed, sampleWeeklyDeals } from '@bobcart/shared';

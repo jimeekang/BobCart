@@ -7,7 +7,7 @@ const { colors, radius, shadow, space, type } = tokens;
 export const appStyles = StyleSheet.create({
   appScroll: {
     gap: 14,
-    paddingBottom: 104,
+    paddingBottom: 24,
     paddingHorizontal: space.screenX,
     paddingTop: 14,
   },
@@ -19,6 +19,9 @@ export const appStyles = StyleSheet.create({
     paddingBottom: 12,
     paddingHorizontal: space.screenX,
     paddingTop: 12,
+  },
+  actionBarScrollContent: {
+    paddingBottom: 120,
   },
   brandRow: {
     alignItems: 'center',
@@ -158,17 +161,17 @@ export const appStyles = StyleSheet.create({
     width: 10,
   },
   bottomNav: {
+    alignSelf: 'stretch',
     backgroundColor: colors.card,
     borderColor: colors.line,
     borderRadius: radius.xxl,
     borderWidth: 1,
-    bottom: 24,
     flexDirection: 'row',
     height: 64,
-    left: space.screenX,
+    marginBottom: 24,
+    marginHorizontal: space.screenX,
+    marginTop: 8,
     paddingHorizontal: 8,
-    position: 'absolute',
-    right: space.screenX,
     ...shadow.card,
   },
   tabItem: {

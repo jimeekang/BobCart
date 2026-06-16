@@ -2,14 +2,15 @@ export type MainTabKey = 'home' | 'plan' | 'cart' | 'saved';
 
 export type MainTab = {
   readonly key: MainTabKey;
-  readonly label: string;
+  readonly labelEn: string;
+  readonly labelKo: string;
 };
 
 export const mainAppTabs: readonly MainTab[] = [
-  { key: 'home', label: 'Home' },
-  { key: 'plan', label: 'Plan' },
-  { key: 'cart', label: 'Cart' },
-  { key: 'saved', label: 'Saved' },
+  { key: 'home', labelEn: 'Home', labelKo: '홈' },
+  { key: 'plan', labelEn: 'Plan', labelKo: '식단' },
+  { key: 'cart', labelEn: 'Cart', labelKo: '장보기' },
+  { key: 'saved', labelEn: 'Saved', labelKo: '저장' },
 ];
 
 export const mainHomeSections = {
@@ -20,12 +21,15 @@ export const mainHomeSections = {
     { category: 'Pantry staples', store: 'ALDI', tag: 'Similar items' },
   ],
   heroTitle: 'What are we cooking this week?',
+  heroTitleKo: '이번 주에는 무엇을 만들까요?',
   recentPlan: {
     price: 'A$48.20 est.',
     subtitle: '5 dinners, 2 stores, postcode fallback',
     title: 'Korean weeknight plan',
+    titleKo: '평일 한식 식단',
   },
   trustCopy: 'Estimated prices and weekly specials for planning, not checkout.',
+  trustCopyKo: '예상 가격과 주간 할인은 결제 보장이 아닌 계획 참고용입니다.',
 } as const;
 
 export const mainPlanSections = {
@@ -58,7 +62,17 @@ export const mainCartSections = {
 
 export const mainSavedSections = {
   plans: [
-    { meta: 'A$46.10 est. · 5 dinners', title: 'Fast Korean basics' },
-    { meta: 'A$52.80 est. · 7 dinners', title: 'Budget share house' },
+    {
+      meta: 'A$46.10 est. · 5 dinners',
+      metaKo: 'A$46.10 예상 · 5끼',
+      title: 'Fast Korean basics',
+      titleKo: '빠른 한식 기본 식단',
+    },
+    {
+      meta: 'A$52.80 est. · 7 dinners',
+      metaKo: 'A$52.80 예상 · 7끼',
+      title: 'Budget share house',
+      titleKo: '쉐어하우스 예산 식단',
+    },
   ],
 } as const;
