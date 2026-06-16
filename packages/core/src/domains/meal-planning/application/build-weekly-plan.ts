@@ -41,20 +41,40 @@ const recipeCost = (recipe: RecipeSeed) =>
     0,
   );
 
+const pickWithinBudget = (
+  recipes: RecipeSeed[],
+  preferences: OnboardingPreferences,
+) => {
+  const picked: RecipeSeed[] = [];
+  let totalCents = 0;
+  for (const recipe of recipes) {
+    const cost = recipeCost(recipe);
+    if (totalCents + cost > preferences.budgetCents) continue;
+    picked.push(recipe);
+    totalCents += cost;
+    if (picked.length >= preferences.mealsCount) break;
+  }
+  return picked;
+};
+
 export function buildWeeklyPlan(
   preferences: OnboardingPreferences,
   recipes: RecipeSeed[],
 ): WeeklyPlan {
-  const preferred = recipes.filter(
+  const eligible = recipes.filter(
     (recipe) =>
-      cuisineMatches(recipe, preferences) &&
+      recipe.budgetBandCents <= preferences.budgetCents &&
       respectsRestrictions(recipe, preferences),
   );
-  const pool = preferred.length >= preferences.mealsCount ? preferred : recipes;
-  const picked = pool.slice(0, preferences.mealsCount);
-  const estimatedTotalCents = Math.min(
-    preferences.budgetCents,
-    picked.reduce((sum, recipe) => sum + recipeCost(recipe), 0),
+  const preferred = eligible.filter((recipe) =>
+    cuisineMatches(recipe, preferences),
+  );
+  const pool =
+    preferred.length >= preferences.mealsCount ? preferred : eligible;
+  const picked = pickWithinBudget(pool, preferences);
+  const estimatedTotalCents = picked.reduce(
+    (sum, recipe) => sum + recipeCost(recipe),
+    0,
   );
   const servings =
     picked.reduce((sum, recipe) => sum + recipe.servings, 0) || 1;

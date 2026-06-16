@@ -22,6 +22,7 @@ export const dealBadgeSchema = z.object({
 export const ingredientLineSchema = z.object({
   key: z.string(),
   name: z.string(),
+  nameKo: z.string(),
   quantity: z.string(),
   category: ingredientCategorySchema,
   store: retailerSchema,
@@ -32,10 +33,14 @@ export const ingredientLineSchema = z.object({
 export const recipeSeedSchema = z.object({
   id: z.string(),
   name: z.string(),
+  nameKo: z.string(),
   shortName: z.string(),
+  shortNameKo: z.string(),
   cuisine: z.string(),
+  cuisineKo: z.string(),
   timeMinutes: z.number().int().positive(),
   servings: z.number().int().positive(),
+  budgetBandCents: z.number().int().positive(),
   difficulty: z.enum(['easy', 'medium']),
   sourceNeedsVerification: z.boolean(),
   tags: z.array(z.string()),

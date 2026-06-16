@@ -4,11 +4,17 @@ import { mainAppTabs, mainHomeSections } from './main-app-content';
 
 describe('main app content', () => {
   it('defines the authenticated mobile tabs from the design handoff', () => {
-    expect(mainAppTabs.map((tab) => tab.label)).toEqual([
+    expect(mainAppTabs.map((tab) => tab.labelEn)).toEqual([
       'Home',
       'Plan',
       'Cart',
       'Saved',
+    ]);
+    expect(mainAppTabs.map((tab) => tab.labelKo)).toEqual([
+      '홈',
+      '식단',
+      '장보기',
+      '저장',
     ]);
   });
 

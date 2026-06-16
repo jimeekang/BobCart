@@ -52,6 +52,7 @@ export function AuthGateScreen() {
 
         <View style={globalStyles.stack}>
           <Pressable
+            accessibilityState={{ disabled: true }}
             disabled
             style={[globalStyles.ctaSecondary, globalStyles.authMutedAction]}
           >
@@ -60,6 +61,7 @@ export function AuthGateScreen() {
             </Text>
           </Pressable>
           <Pressable
+            accessibilityState={{ disabled: true }}
             disabled
             style={[globalStyles.ctaSecondary, globalStyles.authMutedAction]}
           >

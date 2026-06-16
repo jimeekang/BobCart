@@ -1,126 +1,92 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as Location from 'expo-location';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Save } from 'lucide-react-native';
 
-import {
-  defaultOnboarding,
-  loadOnboardingPreferences,
-  saveOnboardingPreferences,
-} from '@bobcart/core';
+import type { AppLanguage } from '@bobcart/core';
 import type { OnboardingPreferences } from '@bobcart/shared';
-import { supabase } from '../../config/supabase';
-import { bobCartTokens as tokens, globalStyles } from '../../styles/global';
-import { useAuth } from '../auth/AuthProvider';
-import { PreferenceFormFields } from './PreferenceFormFields';
+import { globalStyles } from '../../styles/global';
+import { PreferenceActionBar } from './PreferenceActionBar';
+import { PreferenceHeader } from './PreferenceHeader';
+import { PreferenceProgress } from './PreferenceProgress';
+import { PreferenceStepContent } from './PreferenceStepContent';
 import { applyCurrentLocationAddress } from './current-location';
-import { LocalPreferenceRepository } from './local-preference-repository';
 import {
-  getPreferenceSaveButtonLabel,
-  getPreferenceSaveMessage,
-} from './preference-save-feedback';
-import {
-  SupabasePreferenceRepository,
-  type SupabasePreferenceClient,
-} from './supabase-preference-repository';
-
-type FailedOperation = 'load' | 'save' | null;
+  applyLocationDeniedFallback,
+  canContinueOnboardingStep,
+  getOnboardingActionLabel,
+  getOnboardingProgress,
+  getOnboardingStep,
+  isFinalOnboardingStep,
+  onboardingStepIds,
+} from './onboarding-flow';
+import { getPreferenceScreenCopy } from './preference-copy';
+import { usePreferencePersistence } from './use-preference-persistence';
 
 export function PreferenceScreen({
+  language = 'en',
   onBack,
   onSaved,
 }: {
+  language?: AppLanguage;
   onBack?: () => void;
   onSaved?: (preferences: OnboardingPreferences) => void;
 }) {
-  const { authMode, session, signOut } = useAuth();
-  const [preferences, setPreferences] = useState(defaultOnboarding);
-  const [status, setStatus] = useState<'empty' | 'error' | 'loading' | 'saved'>(
-    'loading',
-  );
+  const [stepIndex, setStepIndex] = useState(0);
   const [locationStatus, setLocationStatus] = useState<'idle' | 'loading'>(
     'idle',
   );
-  const [isSaving, setIsSaving] = useState(false);
-  const [hasCompletedSave, setHasCompletedSave] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [failedOperation, setFailedOperation] = useState<FailedOperation>(null);
-  const repository = useMemo(
-    () =>
-      authMode === 'localTest'
-        ? new LocalPreferenceRepository(AsyncStorage)
-        : supabase
-          ? new SupabasePreferenceRepository(
-              supabase as unknown as SupabasePreferenceClient,
-            )
-          : null,
-    [authMode],
-  );
+  const copy = getPreferenceScreenCopy(language);
+  const {
+    clearSaveFeedback,
+    error,
+    hasCompletedSave,
+    isSaving,
+    preferences,
+    retry,
+    save,
+    setError,
+    setPreferences,
+    signOut,
+    status,
+  } = usePreferencePersistence({ language, onSaved });
+  const step = getOnboardingStep(stepIndex, language);
+  const isFinalStep = isFinalOnboardingStep(stepIndex);
+  const canContinue = canContinueOnboardingStep(step.id, preferences);
+  const primaryLabel = getOnboardingActionLabel(stepIndex, isSaving, language);
 
-  const load = useCallback(async () => {
-    if (!repository || !session) {
-      setStatus('error');
-      setError('Preference storage is not configured.');
-      setFailedOperation('load');
+  const goBack = () => {
+    if (stepIndex > 0) {
+      setStepIndex((current) => current - 1);
       return;
     }
-    setStatus('loading');
-    const result = await loadOnboardingPreferences(repository, session.userId);
-    if (!result.ok) {
-      setStatus('error');
-      setError(result.error.message);
-      setFailedOperation('load');
+    onBack?.();
+  };
+
+  const goForward = () => {
+    if (!canContinue || isSaving) return;
+    if (isFinalStep) {
+      void save(preferences);
       return;
     }
-    setPreferences(result.value ?? defaultOnboarding);
-    setStatus(result.value ? 'saved' : 'empty');
     setError(null);
-  }, [repository, session]);
+    clearSaveFeedback();
+    setStepIndex((current) =>
+      Math.min(current + 1, onboardingStepIds.length - 1),
+    );
+  };
 
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  const save = useCallback(async () => {
-    if (!repository || !session) {
-      setStatus('error');
-      setError('Preference storage is not configured.');
-      setFailedOperation('save');
-      return;
-    }
-    setIsSaving(true);
-    setHasCompletedSave(false);
-    const result = await saveOnboardingPreferences(repository, {
-      preferences,
-      userId: session.userId,
-    });
-    setIsSaving(false);
-    setStatus(result.ok ? 'saved' : 'error');
-    setError(result.ok ? null : result.error.message);
-    setFailedOperation(result.ok ? null : 'save');
-    setHasCompletedSave(result.ok);
-    if (result.ok) onSaved?.(preferences);
-  }, [onSaved, preferences, repository, session]);
-
-  const retry = () => {
-    if (failedOperation === 'save') {
-      void save();
-      return;
-    }
-    void load();
+  const usePostcodeFallback = () => {
+    setPreferences((current) => applyLocationDeniedFallback(current));
+    setError(null);
+    setStepIndex(7);
   };
 
   const requestLocation = async () => {
     const response = await Location.requestForegroundPermissionsAsync();
     if (response.status !== 'granted') {
-      setPreferences((current) => ({
-        ...current,
-        locationMode: 'postcode',
-        locationPermission: 'denied',
-      }));
+      usePostcodeFallback();
       return;
     }
     setLocationStatus('loading');
@@ -133,10 +99,10 @@ export function PreferenceScreen({
         applyCurrentLocationAddress(current, addresses[0] ?? {}),
       );
       setError(null);
+      setStepIndex(7);
     } catch {
-      setError(
-        'Could not detect your location. Enter suburb, postcode, state, and country manually.',
-      );
+      setPreferences((current) => ({ ...current, locationMode: 'postcode' }));
+      setError(copy.locationError);
     } finally {
       setLocationStatus('idle');
     }
@@ -145,53 +111,59 @@ export function PreferenceScreen({
   return (
     <SafeAreaView style={globalStyles.safe}>
       <StatusBar style="dark" />
-      <View style={globalStyles.topBar}>
-        <Text style={globalStyles.topBarTitle}>Setup</Text>
-        <Pressable onPress={onBack ?? (() => void signOut())}>
-          <Text style={globalStyles.label}>{onBack ? 'Back' : 'Sign out'}</Text>
-        </Pressable>
-      </View>
+      <PreferenceHeader
+        onBack={stepIndex > 0 || onBack ? goBack : undefined}
+        onSignOut={() => void signOut()}
+        title={copy.title}
+      />
       <ScrollView
-        contentContainerStyle={globalStyles.content}
+        contentContainerStyle={[
+          globalStyles.content,
+          globalStyles.actionBarScrollContent,
+        ]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         style={globalStyles.scroll}
       >
         <View style={globalStyles.stack}>
-          <Text style={globalStyles.h1}>Ready to build your first plan</Text>
-          <Text style={globalStyles.body}>
-            Review your setup before we generate.
-          </Text>
+          <PreferenceProgress
+            progress={getOnboardingProgress(stepIndex)}
+            stepLabel={step.stepLabel}
+          />
+          <Text style={globalStyles.h1}>{step.title}</Text>
+          <Text style={globalStyles.body}>{step.subtitle}</Text>
         </View>
-        <PreferenceFormFields
+        <PreferenceStepContent
+          language={language}
           locationStatus={locationStatus}
           onChange={setPreferences}
           onUseCurrentLocation={() => void requestLocation()}
+          onUsePostcodeFallback={usePostcodeFallback}
           preferences={preferences}
+          stepId={step.id}
         />
+        {status === 'loading' ? (
+          <Text style={globalStyles.body}>{copy.loading}</Text>
+        ) : null}
         {status === 'empty' ? (
-          <Text style={globalStyles.body}>No saved preferences yet.</Text>
+          <Text style={globalStyles.body}>{copy.noSaved}</Text>
         ) : null}
         {status === 'error' ? (
           <Pressable onPress={retry} style={globalStyles.ctaSecondary}>
-            <Text style={globalStyles.ctaSecondaryText}>Retry</Text>
+            <Text style={globalStyles.ctaSecondaryText}>{copy.retry}</Text>
           </Pressable>
         ) : null}
       </ScrollView>
-      <View style={globalStyles.actionBar}>
-        {error ? <Text style={globalStyles.error}>{error}</Text> : null}
-        {getPreferenceSaveMessage(hasCompletedSave, status) ? (
-          <Text style={globalStyles.success}>
-            {getPreferenceSaveMessage(hasCompletedSave, status)}
-          </Text>
-        ) : null}
-        <Pressable onPress={() => void save()} style={globalStyles.cta}>
-          <Save color={tokens.colors.onDark} size={18} />
-          <Text style={globalStyles.ctaText}>
-            {getPreferenceSaveButtonLabel(isSaving)}
-          </Text>
-        </Pressable>
-      </View>
+      <PreferenceActionBar
+        error={error}
+        hasCompletedSave={hasCompletedSave}
+        isFinalStep={isFinalStep}
+        language={language}
+        onPress={goForward}
+        primaryDisabled={isSaving || status === 'loading' || !canContinue}
+        primaryLabel={primaryLabel}
+        status={status}
+      />
     </SafeAreaView>
   );
 }

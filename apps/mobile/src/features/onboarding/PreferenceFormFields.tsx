@@ -1,5 +1,6 @@
 import { Pressable, Text, TextInput, View } from 'react-native';
 
+import type { AppLanguage } from '@bobcart/core';
 import type { OnboardingPreferences } from '@bobcart/shared';
 import { OptionChips } from '../../components/OptionChips';
 import { globalStyles } from '../../styles/global';
@@ -14,8 +15,13 @@ import {
   type HouseholdCode,
   type StoreCode,
 } from './preference-options';
+import {
+  getPreferenceFormCopy,
+  localizePreferenceOptions,
+} from './preference-copy';
 
 type Props = {
+  readonly language?: AppLanguage;
   readonly locationStatus?: 'idle' | 'loading';
   readonly onChange: (preferences: OnboardingPreferences) => void;
   readonly onUseCurrentLocation?: () => void;
@@ -23,18 +29,20 @@ type Props = {
 };
 
 export function PreferenceFormFields({
+  language = 'en',
   locationStatus = 'idle',
   onChange,
   onUseCurrentLocation,
   preferences,
 }: Props) {
+  const copy = getPreferenceFormCopy(language);
   const patch = (next: Partial<OnboardingPreferences>) =>
     onChange({ ...preferences, ...next });
 
   return (
     <>
       <View style={[globalStyles.card, globalStyles.stack]}>
-        <Text style={globalStyles.label}>Weekly budget</Text>
+        <Text style={globalStyles.label}>{copy.budget}</Text>
         <OptionChips
           onChange={(budgetCents) => patch({ budgetCents })}
           options={budgetOptions}
@@ -43,39 +51,39 @@ export function PreferenceFormFields({
         <TextInput
           inputMode="numeric"
           onChangeText={(value) => patch({ budgetCents: Number(value) * 100 })}
-          placeholder="Enter custom budget"
+          placeholder={copy.customBudget}
           style={globalStyles.field}
         />
       </View>
       <View style={[globalStyles.card, globalStyles.stack]}>
-        <Text style={globalStyles.label}>Meals and household</Text>
+        <Text style={globalStyles.label}>{copy.mealsHousehold}</Text>
         <OptionChips
           onChange={(mealsCount) => patch({ mealsCount })}
-          options={mealOptions}
+          options={localizePreferenceOptions(mealOptions, language)}
           value={preferences.mealsCount}
         />
         <OptionChips
           onChange={(household) =>
             patch({ household: household as HouseholdCode })
           }
-          options={householdOptions}
+          options={localizePreferenceOptions(householdOptions, language)}
           value={preferences.household}
         />
       </View>
       <View style={[globalStyles.card, globalStyles.stack]}>
-        <Text style={globalStyles.label}>Stores</Text>
+        <Text style={globalStyles.label}>{copy.stores}</Text>
         <OptionChips
           onChange={(store) =>
             patch({
               stores: toggleRequired(preferences.stores, store as StoreCode),
             })
           }
-          options={storeOptions}
+          options={localizePreferenceOptions(storeOptions, language)}
           value={preferences.stores}
         />
       </View>
       <View style={[globalStyles.card, globalStyles.stack]}>
-        <Text style={globalStyles.label}>Location</Text>
+        <Text style={globalStyles.label}>{copy.location}</Text>
         <TextInput
           onChangeText={(suburb) => patch({ suburb })}
           placeholder="Suburb"
@@ -108,14 +116,14 @@ export function PreferenceFormFields({
           >
             <Text style={globalStyles.ctaSecondaryText}>
               {locationStatus === 'loading'
-                ? 'Setting location'
-                : 'Set location'}
+                ? copy.locationLoading
+                : copy.locationButton}
             </Text>
           </Pressable>
         ) : null}
       </View>
       <View style={[globalStyles.card, globalStyles.stack]}>
-        <Text style={globalStyles.label}>Deals</Text>
+        <Text style={globalStyles.label}>{copy.deals}</Text>
         <OptionChips
           onChange={(deal) =>
             patch({
@@ -125,7 +133,7 @@ export function PreferenceFormFields({
               ),
             })
           }
-          options={dealOptions}
+          options={localizePreferenceOptions(dealOptions, language)}
           value={preferences.dealPreferences}
         />
       </View>

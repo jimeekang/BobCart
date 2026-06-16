@@ -11,6 +11,7 @@
     "lint": "eslint . --max-warnings=0",
     "format:check": "prettier . --check",
     "test": "vitest run",
+    "seed:sql": "node scripts/build-supabase-seed.mjs",
     "mobile:start": "npm --workspace @bobcart/mobile run start",
     "mobile:ios": "npm --workspace @bobcart/mobile run ios",
     "mobile:android": "npm --workspace @bobcart/mobile run android",

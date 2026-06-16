@@ -6,10 +6,14 @@ export const recipeSeed: RecipeSeed[] = [
   {
     id: 'rcp_90038cdb6769',
     name: 'Miso Ramen (vegan)',
+    nameKo: '미소 라멘 비건',
     shortName: 'Miso rice bowls',
+    shortNameKo: '미소 라이스 볼',
     cuisine: 'Japanese vegan',
+    cuisineKo: '일식 비건',
     timeMinutes: 18,
     servings: 2,
+    budgetBandCents: 3000,
     difficulty: 'easy',
     sourceNeedsVerification: true,
     tags: ['japanese', 'vegetarian', 'contains_soy', 'contains_gluten'],
@@ -17,6 +21,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'soy-sauce',
         name: 'Soy sauce 250ml',
+        nameKo: '간장 250ml',
         quantity: '2 tbsp',
         category: 'sauces',
         store: 'coles',
@@ -26,6 +31,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'tofu',
         name: 'Tofu firm',
+        nameKo: '단단한 두부',
         quantity: '450g',
         category: 'protein',
         store: 'asian_grocer',
@@ -34,6 +40,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'rice',
         name: 'Rice 1kg',
+        nameKo: '쌀 1kg',
         quantity: '2 cups',
         category: 'carbs',
         store: 'aldi',
@@ -44,10 +51,14 @@ export const recipeSeed: RecipeSeed[] = [
   {
     id: 'rcp_167f44056bf3',
     name: 'Cream Kimchi Fried Rice',
+    nameKo: '크림 김치 볶음밥',
     shortName: 'Kimchi rice bowls',
+    shortNameKo: '김치 라이스 볼',
     cuisine: 'Korean',
+    cuisineKo: '한식',
     timeMinutes: 20,
     servings: 2,
+    budgetBandCents: 3000,
     difficulty: 'easy',
     sourceNeedsVerification: true,
     tags: ['korean', 'spicy', 'contains_egg', 'contains_milk', 'contains_soy'],
@@ -55,6 +66,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'kimchi',
         name: 'Kimchi 500g',
+        nameKo: '김치 500g',
         quantity: '250g',
         category: 'vegetables',
         store: 'asian_grocer',
@@ -63,6 +75,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'eggs',
         name: 'Eggs 12 pack',
+        nameKo: '계란 12개입',
         quantity: '2 pcs',
         category: 'protein',
         store: 'aldi',
@@ -71,6 +84,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'sesame-oil',
         name: 'Rice, sesame oil',
+        nameKo: '쌀, 참기름',
         quantity: '1 tbsp',
         category: 'pantry',
         store: 'asian_grocer',
@@ -81,10 +95,14 @@ export const recipeSeed: RecipeSeed[] = [
   {
     id: 'rcp_0bd7f914cd1c',
     name: 'Sundubu Jjigae',
+    nameKo: '순두부찌개',
     shortName: 'Soft tofu stew',
+    shortNameKo: '순두부찌개',
     cuisine: 'Korean',
+    cuisineKo: '한식',
     timeMinutes: 24,
     servings: 2,
+    budgetBandCents: 3000,
     difficulty: 'easy',
     sourceNeedsVerification: true,
     tags: [
@@ -98,6 +116,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'soft-tofu',
         name: 'Soft tofu',
+        nameKo: '순두부',
         quantity: '300g',
         category: 'protein',
         store: 'asian_grocer',
@@ -106,6 +125,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'gochugaru',
         name: 'Gochugaru',
+        nameKo: '고춧가루',
         quantity: '1 tbsp',
         category: 'sauces',
         store: 'asian_grocer',
@@ -114,6 +134,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'zucchini',
         name: 'Zucchini',
+        nameKo: '주키니',
         quantity: '1 pc',
         category: 'vegetables',
         store: 'coles',
@@ -125,10 +146,14 @@ export const recipeSeed: RecipeSeed[] = [
   {
     id: 'rcp_369b1e081321',
     name: 'Easy Bibimbap (Microwave)',
+    nameKo: '간단 비빔밥 전자레인지',
     shortName: 'Easy bibimbap',
+    shortNameKo: '간단 비빔밥',
     cuisine: 'Korean',
+    cuisineKo: '한식',
     timeMinutes: 15,
     servings: 2,
+    budgetBandCents: 3000,
     difficulty: 'easy',
     sourceNeedsVerification: true,
     tags: ['korean', 'vegetarian', 'contains_egg', 'contains_sesame'],
@@ -136,6 +161,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'mixed-veg',
         name: 'Mixed vegetables',
+        nameKo: '믹스 채소',
         quantity: '400g',
         category: 'vegetables',
         store: 'woolworths',
@@ -144,6 +170,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'gochujang',
         name: 'Gochujang',
+        nameKo: '고추장',
         quantity: '2 tbsp',
         category: 'sauces',
         store: 'asian_grocer',
@@ -152,6 +179,7 @@ export const recipeSeed: RecipeSeed[] = [
       {
         key: 'rice',
         name: 'Rice 1kg',
+        nameKo: '쌀 1kg',
         quantity: '2 cups',
         category: 'carbs',
         store: 'aldi',

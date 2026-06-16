@@ -1,4 +1,6 @@
 import type { OnboardingPreferences } from '@bobcart/shared';
+import type { AppLanguage } from '@bobcart/core';
+import { formatAudBudget } from './main-display-format';
 
 export type MainPreferenceSummary = {
   readonly brandLocation: string;
@@ -8,18 +10,30 @@ export type MainPreferenceSummary = {
 
 export function getMainPreferenceSummary(
   preferences: OnboardingPreferences,
+  language: AppLanguage = 'en',
 ): MainPreferenceSummary {
-  const budget = `A$${preferences.budgetCents / 100}`;
-  const dinners = `${preferences.mealsCount} dinners`;
+  const budget = formatAudBudget(preferences.budgetCents);
+  const dinners =
+    language === 'ko'
+      ? `${preferences.mealsCount}끼`
+      : `${preferences.mealsCount} dinners`;
   const location = `${preferences.suburb} ${preferences.postcode}`;
   const mode =
     preferences.locationPermission === 'granted'
-      ? 'current location'
-      : 'postcode fallback';
+      ? language === 'ko'
+        ? '현재 위치'
+        : 'current location'
+      : language === 'ko'
+        ? '우편번호 기준'
+        : 'postcode fallback';
+  const stores =
+    language === 'ko'
+      ? `${preferences.stores.length}개 마트`
+      : `${preferences.stores.length} stores`;
 
   return {
     brandLocation: location,
     filterChips: [budget, dinners, location],
-    recentPlanSubtitle: `${dinners}, ${preferences.stores.length} stores, ${mode}`,
+    recentPlanSubtitle: `${dinners}, ${stores}, ${mode}`,
   };
 }
